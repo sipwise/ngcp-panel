@@ -10,6 +10,10 @@ has_field 'subscriber_id' => (
     label => 'Ruleset owner',
     required => 0,
     fif_from_value => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the subscriber owning this rule set. Empty for a reseller-wide rule set.'],
+    },
 );
 
 has_field 'rules' => (

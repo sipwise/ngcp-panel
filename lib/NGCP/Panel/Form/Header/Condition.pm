@@ -21,6 +21,10 @@ has_field 'match_type' => (
     ],
     label => 'Match',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['What this condition matches on. One of header, preference or avp.'],
+    },
 );
 
 has_field 'match_part' => (
@@ -33,12 +37,20 @@ has_field 'match_part' => (
     ],
     label => 'Part',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Which part of the matched value to compare. One of full, username, domain or port.'],
+    },
 );
 
 has_field 'match_name' => (
     type => 'Text',
     label => 'Name',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The name of the SIP header, preference or AVP to match, depending on match_type.'],
+    },
 );
 
 has_field 'expression' => (
@@ -51,12 +63,20 @@ has_field 'expression' => (
     ],
     label => 'Expression',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['How the value is compared. One of is, contains, matches or regexp.'],
+    },
 );
 
 has_field 'expression_negation' => (
     type => 'Boolean',
     label => 'Not',
     default => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether to invert the result of the comparison, so the condition matches when the expression does not.'],
+    },
 );
 
 has_field 'value_type' => (
@@ -68,6 +88,10 @@ has_field 'value_type' => (
     ],
     label => 'Type',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Where the value to compare against comes from. One of input, preference or avp.'],
+    },
 );
 
 has_field 'rwr_set' => (

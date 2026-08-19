@@ -33,6 +33,10 @@ has_field 'name' => (
 has_field 'calendarfile' => ( 
     type => 'Upload',
     max_size => '67108864', # 64MB
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An iCalendar (ics) file to import the time set events from, up to 64MB. Send it as a multipart/form-data part.'],
+    },
 );
 
 #has_field 'purge_existing' => (

@@ -20,6 +20,8 @@ has_field 'profile_id' => (
     required => 1,
     label => 'Device Profile',
     element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the device profile this device is provisioned from.'],
         expand => {
             class => 'NGCP::Panel::Role::API::PbxDeviceProfiles',
             allowed_roles => [qw(admin reseller subscriberadmin)],
@@ -31,12 +33,20 @@ has_field 'identifier' => (
     type => 'Text',
     required => 1,
     label => 'MAC Address / Identifier',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The MAC address, or other unique identifier, the device uses to fetch its provisioning configuration.'],
+    },
 );
 
 has_field 'station_name' => (
     type => 'Text',
     required => 1,
     label => 'Station Name',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['A human readable name identifying this device within the customer.'],
+    },
 );
 
 has_field 'serial_number' => (

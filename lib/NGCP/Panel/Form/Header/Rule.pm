@@ -42,6 +42,10 @@ has_field 'direction' => (
     ],
     label => 'Direction',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['At which point of the call the rule is applied. One of a_inbound, local, peer, a_outbound, b_outbound, cf_inbound or cf_outbound.'],
+    },
 );
 
 has_field 'description' => (

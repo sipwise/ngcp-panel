@@ -32,18 +32,30 @@ has_field 'label' => (
     maxlength => '255',
     required => 1,
     label => 'Label',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The short label shown for this preference in the web panel, up to 255 characters.'],
+    },
 );
 
 has_field 'description' => (
     type => 'Text',
     required => 1,
     label => 'Description',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The longer explanation shown for this preference in the web panel.'],
+    },
 );
 
 has_field 'fielddev_pref' => (
     type => 'Boolean',
     default => 1,
     label => 'Override on deployed device',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether this preference can be overridden per deployed device instead of only on the device profile.'],
+    },
 );
 
 has_field 'max_occur' => (

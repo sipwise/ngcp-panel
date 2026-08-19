@@ -8,6 +8,10 @@ has_field 'name' => (
     type => 'Text',
     label => 'Name in Fax Header',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The name to put into the header of outgoing faxes.'],
+    },
 );
 
 
@@ -15,6 +19,10 @@ has_field 'password' => (
     type => 'Text',
     label => 'Password',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The password used to authenticate against the fax server.'],
+    },
 );
 
 sub validate_password {
@@ -30,6 +38,10 @@ has_field 'active' => (
     type => 'Boolean',
     label => 'Active',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether fax handling is enabled for this subscriber.'],
+    },
 );
 
 has_field 'destinations' => (
@@ -39,6 +51,10 @@ has_field 'destinations' => (
     do_label => 0,
     tags => {
         controls_div => 1,
+    },
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An array of fax delivery destinations, each containing the keys destination, filetype, incoming, outgoing and received.'],
     },
 );
 
@@ -82,12 +98,20 @@ has_field 't38' => (
     type => 'Boolean',
     label => 'T38',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether to use the T.38 fax over IP protocol.'],
+    },
 );
 
 has_field 'ecm' => (
     type => 'Boolean',
     label => 'ECM',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether to use Error Correction Mode when transmitting faxes.'],
+    },
 );
 
 1;

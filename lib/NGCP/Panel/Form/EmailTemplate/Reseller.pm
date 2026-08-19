@@ -15,12 +15,20 @@ has_field 'name' => (
     label => 'Name',
     required => 1,
     maxlength => 255,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The unique name of the email template, up to 255 characters.'],
+    },
 );
 
 has_field 'from_email' => (
     type => 'Text',
     label => 'From Email Address',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The email address used as the sender of messages rendered from this template.'],
+    },
 );
 
 has_field 'subject' => (
@@ -28,6 +36,10 @@ has_field 'subject' => (
     label => 'Subject',
     required => 1,
     maxlength => 255,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The subject line of the email, up to 255 characters. May contain template placeholders.'],
+    },
 );
 
 has_field 'body' => (
@@ -50,6 +62,10 @@ Your faithful Sipwise system
 --
 This is an automatically generated message. Do not reply.
 EOS_DEFAULT_TEXT
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The body of the email. May contain template placeholders which are substituted when the mail is sent.'],
+    },
 );
 
 has_field 'attachment_name' => (
@@ -58,6 +74,10 @@ has_field 'attachment_name' => (
     required => 0,
     maxlength => 255,
     default => "",
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The file name to use for the attachment, if the template produces one.'],
+    },
 );
 
 has_field 'save' => (

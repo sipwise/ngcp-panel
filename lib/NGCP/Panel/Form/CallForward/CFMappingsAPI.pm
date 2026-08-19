@@ -518,6 +518,10 @@ has_field 'cft_ringtimeout' => (
     type => 'PosInteger',
     do_wrapper => 1,
     do_label => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The number of seconds to ring before the call forward on timeout takes effect.'],
+    },
 );
 
 has_field 'cfr.destinationset' => (

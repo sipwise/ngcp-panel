@@ -25,6 +25,10 @@ has_field 'secretary_numbers' => (
     type => 'Repeatable',
     do_wrapper => 1,
     do_label => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An array of the secretary numbers acting for this manager, each containing the key number.'],
+    },
 );
 
 has_field 'secretary_numbers.number' => (

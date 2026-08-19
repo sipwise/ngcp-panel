@@ -8,12 +8,20 @@ has_field 'username' => (
     type => 'Text',
     required => 1,
     label => 'Username',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The login of the administrator, or the SIP username of the subscriber, to send the password reset mail to.'],
+    },
 );
 
 has_field 'domain' => (
     type => 'Text',
     required => 0,
     label => 'Domain',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The SIP domain of the subscriber. Mandatory when type is subscriber, ignored otherwise.'],
+    },
 );
 
 has_field 'type' => (
@@ -24,6 +32,10 @@ has_field 'type' => (
     ],
     required => 1,
     label => 'Type',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whose password to reset. One of administrator or subscriber.'],
+    },
 );
 
 has_block 'fields' => (

@@ -97,6 +97,10 @@ has_field 'context' => (
     type => 'Text',
     label => 'TBD',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The context the conversation event belongs to, distinguishing eg. a subscriber\'s own calls from calls of a pbx group.'],
+    },
 );
 
 has_field 'voicemail_subscriber_id' => (

@@ -64,6 +64,10 @@ has_field 'copy_from_default' => (
     type => 'Boolean',
     label => 'Use system default sound files',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether files missing from this sound set fall back to the system default sound files.'],
+    },
 );
 
 has_block 'fields' => (

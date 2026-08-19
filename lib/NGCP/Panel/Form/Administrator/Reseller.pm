@@ -29,9 +29,30 @@ has_field 'auth_mode' => (
         { value => 'ldap', label => 'LDAP' },
     ],
     default_method => \&_set_default,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['How the administrator is authenticated. One of local or ldap.'],
+    },
 );
-has_field 'password' => (type => 'Password', required => 1, label => 'Password');
-has_field 'email' => (type => 'Email', required => 0, label => 'Email', maxlength => 255);
+has_field 'password' => (
+    type => 'Password',
+    required => 1,
+    label => 'Password',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The web panel password of the administrator. Only accepted on write and never returned.'],
+    },
+);
+has_field 'email' => (
+    type => 'Email',
+    required => 0,
+    label => 'Email',
+    maxlength => 255,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The email address of the administrator, used for password recovery notifications.'],
+    },
+);
 for (qw(is_active show_passwords call_data billing_data
         is_master is_ccare read_only enable_2fa can_reset_password)) {
     has_field $_ => (type => 'Boolean', default_method => \&_set_default);

@@ -37,6 +37,10 @@ has_field 'fraud_interval_lock' => (
         { value => 4, label => 'global (including CSC)' },
         { value => 5, label => 'ported (call forwarding only)' },
     ],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The lock level applied to the customer\'s subscribers when the monthly fraud limit is exceeded. One of 0 (none), 1 (foreign calls), 2 (all outgoing calls), 3 (incoming and outgoing), 4 (global, including CSC) or 5 (ported, call forwarding only).'],
+    },
 );
 
 has_field 'current_fraud_interval_lock' => (
@@ -52,6 +56,10 @@ has_field 'current_fraud_interval_lock' => (
         { value => 4, label => 'global (including CSC)' },
         { value => 5, label => 'ported (call forwarding only)' },
     ],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Read-only. The monthly lock level currently in effect, which may be inherited from the billing profile. Same values as fraud_interval_lock.'],
+    },
 );
 
 has_field 'fraud_interval_notify' => (
@@ -101,6 +109,10 @@ has_field 'fraud_daily_lock' => (
         { value => 4, label => 'global (including CSC)' },
         { value => 5, label => 'ported (call forwarding only)' },
     ],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The lock level applied to the customer\'s subscribers when the daily fraud limit is exceeded. Same values as fraud_interval_lock.'],
+    },
 );
 
 has_field 'current_fraud_daily_lock' => (
@@ -116,6 +128,10 @@ has_field 'current_fraud_daily_lock' => (
         { value => 4, label => 'global (including CSC)' },
         { value => 5, label => 'ported (call forwarding only)' },
     ],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Read-only. The daily lock level currently in effect, which may be inherited from the billing profile. Same values as fraud_interval_lock.'],
+    },
 );
 
 has_field 'fraud_daily_notify' => (

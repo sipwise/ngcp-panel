@@ -39,6 +39,10 @@ has_field 'new_password' => (
     type => 'Password',
     required => 1,
     label => 'Password',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The new password to set for the authenticated user. Must satisfy the configured password policy.'],
+    },
 );
 
 has_block 'fields' => (

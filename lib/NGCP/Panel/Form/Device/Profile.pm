@@ -16,12 +16,20 @@ has_field 'config' => (
     type => '+NGCP::Panel::Field::DeviceConfig',
     validate_when_empty => 1,
     label => 'Device Configuration',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the device configuration this profile is based on.'],
+    },
 );
 
 has_field 'name' => (
     type => 'Text',
     required => 1,
     label => 'Profile Name',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The name identifying this device profile.'],
+    },
 );
 
 has_field 'save' => (

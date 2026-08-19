@@ -10,16 +10,28 @@ has_field 'name' => (
     type => 'Text',
     label => 'Name',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The name identifying this time set among the subscriber\'s time sets.'],
+    },
 );
 
 has_field 'own' => (
     type => 'PosInteger',
     do_label => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Read-only. 1 if this set belongs to the authenticated subscriber, 0 if it belongs to another subscriber of the same customer.'],
+    },
 );
 
 has_field 'usage_count' => (
     type => 'PosInteger',
     do_label => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Read-only. The number of call forward mappings currently using this set.'],
+    },
 );
 
 has_field 'times' => (

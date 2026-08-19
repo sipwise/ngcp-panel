@@ -28,6 +28,10 @@ has_field 'header' => (
     label => 'Header',
     required => 1,
     id => 'c_header',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The name of the SIP header this action operates on.'],
+    },
 );
 
 has_field 'header_part' => (
@@ -40,6 +44,10 @@ has_field 'header_part' => (
     ],
     label => 'Header Part',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Which part of the header to operate on. One of full, username, domain or port.'],
+    },
 );
 
 has_field 'action_type' => (
@@ -54,6 +62,10 @@ has_field 'action_type' => (
     ],
     label => 'Type',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['What the action does. One of set, add, remove, rsub, header or preference.'],
+    },
 );
 
 has_field 'value_part' => (
@@ -66,12 +78,20 @@ has_field 'value_part' => (
     ],
     label => 'Value Part',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Which part of the value to apply. One of full, username, domain or port.'],
+    },
 );
 
 has_field 'value' => (
     type => 'Text',
     label => 'Value',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The value to apply, whose meaning depends on action_type.'],
+    },
 );
 
 has_field 'rwr_set' => (

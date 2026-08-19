@@ -24,11 +24,19 @@ has_field 'ip' => (
     type => '+NGCP::Panel::Field::IPAddress',
     required => 1,
     label => 'IP Address',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The IP address of the peering server. Either this or host must be given.'],
+    },
 );
 
 has_field 'host' => (
     type => 'Text',
     label => 'Hostname',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The hostname of the peering server, resolved at call time. Either this or ip must be given.'],
+    },
 );
 
 has_field 'port' => (
@@ -50,6 +58,10 @@ has_field 'transport' => (
         { value => '2', label => 'TCP' },
         { value => '3', label => 'TLS' },
     ],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The SIP transport protocol to reach the peering server. One of 1 (UDP), 2 (TCP) or 3 (TLS).'],
+    },
 );
 
 has_field 'weight' => (
@@ -72,6 +84,10 @@ has_field 'via_route' => (
         { transform => \&transform_via_route },
     ],
     translate => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An optional outbound proxy to route calls to this peering server through.'],
+    },
 );
 
 sub build_via_routes {

@@ -8,12 +8,20 @@ has_field 'active' => (
     type => 'Boolean',
     label => 'Active',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Whether sending faxes by email is enabled for this subscriber.'],
+    },
 );
 
 has_field 'secret_key' => (
     type => 'Text',
     label => 'Secret Key (empty=disabled)',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The secret key that a mail must carry to be accepted for fax delivery. An empty value disables the secret key check.'],
+    },
 );
 
 has_field 'last_secret_key_modify' => (
@@ -33,6 +41,10 @@ has_field 'secret_key_renew' => (
     default => 'never',
     label => 'Secret Renew Interval ',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['How often the secret key is renewed automatically. One of never, daily, weekly or monthly.'],
+    },
 );
 
 has_field 'secret_renew_notify' => (
@@ -42,6 +54,10 @@ has_field 'secret_renew_notify' => (
     do_label => 0,
     tags => {
         controls_div => 1,
+    },
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An array of email addresses to notify when the secret key is renewed, each containing the key destination.'],
     },
 );
 
@@ -60,6 +76,10 @@ has_field 'acl' => (
         controls_div => 1,
     },
     wrapper_class => [qw/hfh-rep/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An array of access control entries deciding which mails may send faxes, each containing the keys from_email, received_from and destination.'],
+    },
 );
 
 has_field 'acl.from_email' => (

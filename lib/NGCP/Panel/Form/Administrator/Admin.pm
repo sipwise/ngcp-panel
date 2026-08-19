@@ -8,6 +8,10 @@ has_field 'reseller' => (
     type => '+NGCP::Panel::Field::Reseller',
     label => 'Reseller',
     validate_when_empty => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the reseller this administrator belongs to.'],
+    },
 );
 
 has_block 'fields' => (

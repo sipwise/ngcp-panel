@@ -9,12 +9,20 @@ has_field 'new_password' => (
     type => 'Password',
     required => 1,
     label => 'Password',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The new password to set. Must satisfy the configured password policy.'],
+    },
 );
 
 has_field 'token' => (
     type => 'Text',
     required => 1,
     label => 'Token',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The one-time token from the password reset mail.'],
+    },
 );
 
 has_block 'fields' => (
