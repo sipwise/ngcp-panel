@@ -33,6 +33,11 @@ sub query_params {
             description => 'Filter for header rule conditions of a specific header rule',
             query_type => 'string_eq',
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'subscriber_id',
+            description => 'Filter for actions of header rules belonging to the rule set of a specific subscriber.',
+        },
     ];
 }
 

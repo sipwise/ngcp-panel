@@ -39,6 +39,16 @@ sub query_params {
             description => 'Filter for contacts matching a timeset name pattern',
             query_type => 'wildcard',
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'tz',
+            description => 'Interpret and return the time set entries according to the optional time zone provided here, e.g. Europe/Berlin. An invalid time zone is rejected with 422.',
+        },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'use_owner_tz',
+            description => 'Set to 1 or true to interpret and return the time set entries in the time zone of the owning subscriber. Ignored when tz is given.',
+        },
     ];
 }
 

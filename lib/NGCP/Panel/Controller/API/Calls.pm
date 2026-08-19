@@ -56,6 +56,11 @@ sub query_params {
                 return $rs;
             },
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'tz',
+            description => 'Format the timestamps of the returned calls according to the optional time zone provided here, e.g. Europe/Berlin.',
+        },
     ];
 }
 

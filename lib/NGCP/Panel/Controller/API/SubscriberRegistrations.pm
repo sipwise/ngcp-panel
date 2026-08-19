@@ -51,6 +51,11 @@ sub query_params {
                 },
             },
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'suppress_flush',
+            description => 'Set to 1 or true to skip flushing the Kamailio registration cache after the change. Useful when applying many changes in a row.',
+        },
     ];
 };
 

@@ -40,6 +40,11 @@ sub query_params {
             param => 'editable',
             description => 'Filter for editable provisioning templates',
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'format',
+            description => 'Controls how the template attribute is returned: "yml" or "yaml" returns the raw YAML source, "json" returns the parsed template as JSON. Without this parameter the parsed template is returned.',
+        },
     ];
 }
 

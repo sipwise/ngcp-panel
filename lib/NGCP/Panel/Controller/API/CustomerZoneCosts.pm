@@ -45,6 +45,11 @@ sub query_params {
             param => 'direction',
             description => 'Filter for a specific call direction (in/out/in_out)',
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'subscriber_id',
+            description => 'Restrict the returned zone costs to the calls of a single subscriber of the customer.',
+        },
     ];
 }
 

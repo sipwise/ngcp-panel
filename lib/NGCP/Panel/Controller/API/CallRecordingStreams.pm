@@ -48,6 +48,11 @@ sub query_params {
             param => 'tz',
             description => 'Format start_time according to the optional time zone provided here, e.g. Europe/Berlin.',
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'subscriber_id',
+            description => 'Filter for recording streams of calls the given subscriber took part in.',
+        },
     ];
 }
 

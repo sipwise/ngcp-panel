@@ -71,6 +71,11 @@ sub query_params {
             description => 'Filter for call list suppressions with a specific label',
             query_type => 'wildcard',
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'purge_existing',
+            description => 'Set to 1 or true to remove all existing call list suppressions before applying the ones sent with this request.',
+        },
     ];
 }
 

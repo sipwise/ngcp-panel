@@ -101,6 +101,11 @@ sub query_params {
                 second => sub {},
             },
         },
+        {
+            # documented only; handled separately in the role/controller
+            param => 'skip_checks',
+            description => 'Set to true to skip the caller and callee number checks when sending a message. Only honoured for the admin and reseller roles.',
+        },
     ];
 }
 
