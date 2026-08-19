@@ -60,7 +60,7 @@ sub query_params {
         },
         {
             param => 'subscriber_id',
-            description => 'End time of the captured SIP data',
+            description => 'Filter for captured SIP data where the given subscriber is either the caller or the callee.',
             new_rs => sub {
                 my ($c, $q, $rs) = @_;
                 if ($c->user->roles ne "subscriber") {

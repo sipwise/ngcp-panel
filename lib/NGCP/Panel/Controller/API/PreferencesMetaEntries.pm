@@ -42,7 +42,7 @@ sub query_params {
         },
         {
             param => 'model_id',
-            description => 'Filter for dynamic preference relevant to the spcified pbx device model id',
+            description => 'Filter for dynamic preference relevant to the specified pbx device model id',
             query => {
                 first => sub {
                     my $q = shift;
@@ -62,7 +62,7 @@ sub query_params {
         },
         {
             param => 'reseller_id',
-            description => 'Filter for dynamic preference relevant to the spcified reseller id',
+            description => 'Filter for dynamic preference relevant to the specified reseller id',
             query => {
                 first => sub {
                     my $q = shift;

@@ -46,12 +46,12 @@ sub query_params {
 
         {
             param => 'status',
-            description => 'todo',
+            description => 'Filter for conversation events with a specific status. Applies to "sms" and "fax" events, whose status records the delivery outcome.',
         },
 
         {
             param => 'type',
-            description => 'Filter for conversation events of given types ("call", "voicemail", "sms", "fax"). Multiple types can be included by concatenating type strings, eg. "?type=call-voicemial".',
+            description => 'Filter for conversation events of given types ("call", "voicemail", "sms", "fax"). Multiple types can be included by concatenating type strings, eg. "?type=call-voicemail".',
         },
 
         {

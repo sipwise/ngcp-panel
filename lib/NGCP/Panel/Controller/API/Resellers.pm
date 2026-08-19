@@ -29,7 +29,7 @@ sub query_params {
         },
         {
             param => 'status',
-            description => 'Filter for terminated resellers',
+            description => 'Filter for resellers with a specific status ("active", "locked" or "terminated"). Multiple values can be combined as a comma-separated list, eg. "?status=active,locked".',
             query => {
                 first => sub {
                     my @q = split /,/, shift;
