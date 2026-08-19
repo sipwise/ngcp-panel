@@ -26,6 +26,10 @@ has_field 'priority' => (
     required => 0,
     range_start => '1',
     range_end => '9',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The priority of this peering group, from 1 to 9. Groups matching a call are tried in ascending order, so 1 is tried first and 9 last.'],
+    },
 );
 
 has_field 'time_set_id' => (

@@ -5,6 +5,10 @@ extends 'NGCP::Panel::Form::TimeSet::Reseller';
 has_field 'reseller_id' => (
     type => 'Integer',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the reseller this time set belongs to.'],
+    },
 );
 
 has_field 'times' => (

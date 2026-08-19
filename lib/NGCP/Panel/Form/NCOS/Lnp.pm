@@ -23,6 +23,10 @@ has_field 'lnp_provider' => (
 has_field 'description' => (
     type => 'Text',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An arbitrary description of this LNP carrier entry.'],
+    },
 );
 
 has_field 'save' => (

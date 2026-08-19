@@ -13,11 +13,19 @@ sub build_form_element_class {[qw(form-horizontal)]}
 has_field 'pattern' => (
     type => '+NGCP::Panel::Field::Regexp',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['A PCRE regular expression matched against the destination number in E.164 format, eg. ^431.+$ to match all numbers in Vienna.'],
+    },
 );
 
 has_field 'description' => (
     type => 'Text',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['An arbitrary description of this pattern.'],
+    },
 );
 
 has_field 'save' => (

@@ -51,6 +51,7 @@ has_field 'caller' => (
     required => 0,
     element_attr => {
         rel => ['tooltip'],
+        title => ['The number of the calling party of the recorded call.'],
     },
 );
 
@@ -59,6 +60,7 @@ has_field 'callee' => (
     required => 0,
     element_attr => {
         rel => ['tooltip'],
+        title => ['The number of the called party of the recorded call.'],
     },
 );
 

@@ -9,7 +9,17 @@ has_field 'submitid' => ( type => 'Hidden' );
 sub build_render_list {[qw/submitid fields actions/]}
 sub build_form_element_class {[qw(form-horizontal)]}
 
-has_field 'login' => (type => 'Text', required => 1, minlength => 5, maxlength => 31, default_method => \&_set_default);
+has_field 'login' => (
+    type => 'Text',
+    required => 1,
+    minlength => 5,
+    maxlength => 31,
+    default_method => \&_set_default,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The login name of the administrator, between 5 and 31 characters.'],
+    },
+);
 has_field 'auth_mode' => (
     type => 'Select',
     label => 'Authentication Mode',

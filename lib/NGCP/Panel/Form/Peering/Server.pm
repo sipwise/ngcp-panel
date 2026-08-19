@@ -14,6 +14,10 @@ sub build_form_element_class {[qw(form-horizontal)]}
 has_field 'name' => ( 
     type => 'Text',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The name of the peering server, used to identify it within its peering group.'],
+    },
 );
 
 has_field 'ip' => (
@@ -32,6 +36,10 @@ has_field 'port' => (
     max_range => 65535,
     default => '5060',
     required => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The SIP port of the peering server, up to 65535. Defaults to 5060.'],
+    },
 );
 
 has_field 'transport' => (
@@ -50,6 +58,10 @@ has_field 'weight' => (
     range_start => 1,
     range_end => 127,
     default => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The relative weight of this peering server, from 1 to 127, used to distribute calls across the servers of the peering group. Defaults to 1.'],
+    },
 );
 
 has_field 'via_route' => (

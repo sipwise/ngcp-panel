@@ -7,6 +7,10 @@ has_field 'reseller' => (
     type => '+NGCP::Panel::Field::Reseller',
     validate_when_empty => 0,
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the reseller the customer of this fraud event belongs to.'],
+    },
 );
 
 1;

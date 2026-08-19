@@ -13,16 +13,28 @@ has_field 'rwr_dp' => (
         { value => 'callee_out' },
     ],
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Which rewrite rule dialplan of the set given in rwr_set_id to apply. One of caller_in, callee_in, caller_out, callee_out. Mandatory when rwr_set_id is set.'],
+    },
 );
 
 has_field 'rwr_set_id' => (
     type => 'PosInteger',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the rewrite rule set to apply. Requires rwr_dp to be set as well.'],
+    },
 );
 
 has_field 'rule_id' => (
     type => 'PosInteger',
     required => 0,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the header rule this entry belongs to. Mandatory on create.'],
+    },
 );
 
 has_field 'values' => (

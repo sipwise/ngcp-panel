@@ -6,6 +6,10 @@ extends 'NGCP::Panel::Form::MaliciousCall::Reseller';
 has_field 'reseller' => (
     type => '+NGCP::Panel::Field::Reseller',
     validate_when_empty => 1,
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The id of the reseller the subscriber who reported the malicious call belongs to.'],
+    },
 );
 
 has_block 'fields' => (
