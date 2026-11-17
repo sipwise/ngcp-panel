@@ -39,6 +39,17 @@ has_field 'station_name' => (
     label => 'Station Name',
 );
 
+has_field 'serial_number' => (
+    type => 'Text',
+    required => 0,
+    maxlength => 64,
+    label => 'Serial Number',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The serial number (S/N) of the device. Optional, used by Grandstream GDMS to add the device to the GDMS account.']
+    },
+);
+
 has_field 'lines' => (
     type => 'Repeatable',
     label => 'Lines/Keys',

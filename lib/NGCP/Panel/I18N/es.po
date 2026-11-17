@@ -8812,3 +8812,87 @@ msgstr "años"
 msgid "yes"
 msgstr "sí"
 
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Grandstream GAPS (deprecated)"
+msgstr "Grandstream GAPS (obsoleto)"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Grandstream GDMS"
+msgstr "Grandstream GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS username"
+msgstr "Nombre de usuario de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Username of the Grandstream Device Management System (GDMS) account used to add the devices and configure their provisioning server."
+msgstr "Nombre de usuario de la cuenta de Grandstream Device Management System (GDMS) utilizada para añadir los dispositivos y configurar su servidor de aprovisionamiento."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS password"
+msgstr "Contraseña de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Password of the GDMS account."
+msgstr "Contraseña de la cuenta de GDMS."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS API client ID"
+msgstr "ID de cliente de la API de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Client ID of the GDMS API developer. Obtained in GDMS under API Developer."
+msgstr "ID de cliente del desarrollador de la API de GDMS. Se obtiene en GDMS, en «API Developer»."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS API client secret"
+msgstr "Secreto de cliente de la API de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Client secret of the GDMS API developer. Obtained in GDMS under API Developer."
+msgstr "Secreto de cliente del desarrollador de la API de GDMS. Se obtiene en GDMS, en «API Developer»."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS region"
+msgstr "Región de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS region of the account: EU (eu.gdms.cloud) or US (www.gdms.cloud)."
+msgstr "Región de GDMS de la cuenta: UE (eu.gdms.cloud) o EE. UU. (www.gdms.cloud)."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "US (www.gdms.cloud)"
+msgstr "EE. UU. (www.gdms.cloud)"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "EU (eu.gdms.cloud)"
+msgstr "UE (eu.gdms.cloud)"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS organization ID"
+msgstr "ID de organización de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Optional GDMS organization ID. If empty, the default organization of the account is used."
+msgstr "ID de organización de GDMS opcional. Si está vacío, se utiliza la organización predeterminada de la cuenta."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS site ID"
+msgstr "ID de sitio de GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Optional GDMS site ID the devices are added to. If empty, the default site of the organization is used."
+msgstr "ID de sitio de GDMS opcional al que se añaden los dispositivos. Si está vacío, se utiliza el sitio predeterminado de la organización."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The serial number (S/N) of the device. Optional, used by Grandstream GDMS to add the device to the GDMS account."
+msgstr "El número de serie (S/N) del dispositivo. Opcional, lo utiliza Grandstream GDMS para añadir el dispositivo a la cuenta de GDMS."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Method to configure the provisioning server on the phone. One of http, redirect_panasonic, redirect_yealink, redirect_polycom, redirect_snom, redirect_grandstream, redirect_grandstream_gdms, redirect_ale, none."
+msgstr "Método para configurar el servidor de aprovisionamiento en el teléfono. Uno de: http, redirect_panasonic, redirect_yealink, redirect_polycom, redirect_snom, redirect_grandstream, redirect_grandstream_gdms, redirect_ale, none."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Serial Number"
+msgstr "Número de serie"

@@ -36,18 +36,23 @@ function vendor2bootstrapMethod(vendorField){
     if(!vendorField){//initial load - no vendor field passed at all
         bootstrapMethodFields = document.getElementsByName('bootstrap_method');
         if(bootstrapMethodFields && bootstrapMethodFields.length){
-            bootstrapMethodField = bootstrapMethodFields[0];//we will use default defined in Perl module to show linked fields
-            vendorField = bootstrapMethodField.form['vendor'];//for load after error - we will check if it's value isn't empty
+            //keep the method rendered by the form (saved value, submitted value
+            //after an error, or the Perl default) and only show its linked fields
+            bootstrapMethodField = bootstrapMethodFields[0];
         }
     }else{
        bootstrapMethodField = vendorField.form['bootstrap_method'];
     }
     var bootstrapMethod='';
-    if(vendorField && vendorField.value){//onchange and on load after error
+    if(vendorField && vendorField.value){//vendor changed by the user
         var vendor = vendorField.value.toLowerCase();
         switch(vendor){
             case "cisco":
                 bootstrapMethod = 'http';
+                break;
+            ;
+            case "grandstream":
+                bootstrapMethod = 'redirect_grandstream_gdms';
                 break;
             ;
             default:

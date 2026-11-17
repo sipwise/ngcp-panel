@@ -11,6 +11,7 @@ use NGCP::Panel::Utils::DeviceBootstrap::Yealink;
 use NGCP::Panel::Utils::DeviceBootstrap::Polycom;
 use NGCP::Panel::Utils::DeviceBootstrap::Snom;
 use NGCP::Panel::Utils::DeviceBootstrap::Grandstream;
+use NGCP::Panel::Utils::DeviceBootstrap::GrandstreamGDMS;
 use NGCP::Panel::Utils::DeviceBootstrap::ALE;
 
 my $redirect_processor;
@@ -20,7 +21,7 @@ sub get_cached_redirect_processor{
 }
 
 sub dispatch{
-    my($c, $action, $fdev, $old_identifier) = @_;
+    my($c, $action, $fdev, $old_identifier, $old_serial_number) = @_;
 
     if($c->config->{deviceprovisioning}->{skip_vendor_redirect}) {
         $c->log->info("skipping '$action', disabled by configuration");
@@ -31,8 +32,25 @@ sub dispatch{
         %{get_devmod_params($c, $fdev->profile->config->device)},
         mac => $fdev->identifier,
         mac_old => $old_identifier,
+        serial_number => $fdev->serial_number,
+        serial_number_old => $old_serial_number,
     };
     return _dispatch($c, $action, $params);
+}
+
+sub register_on_change{
+    my($c, $fdev, $old_identifier, $old_serial_number) = @_;
+
+    my $mac_changed = $fdev->identifier ne $old_identifier;
+    my $sn_changed = ($fdev->serial_number // '') ne ($old_serial_number // '');
+    return unless $mac_changed ||
+        ($sn_changed && uses_serial_number($fdev->profile->config->device));
+    return dispatch($c, 'register', $fdev, $old_identifier, $old_serial_number);
+}
+
+sub uses_serial_number{
+    my($devmod) = @_;
+    return ($devmod->bootstrap_method // '') eq 'redirect_grandstream_gdms';
 }
 
 sub dispatch_devmod{
@@ -64,6 +82,13 @@ sub _dispatch{
         $c->log->debug( "err=$err;" );
     }
     return $err;
+}
+
+sub normalize_serial_number{
+    my ($serial_number) = @_;
+    $serial_number //= '';
+    $serial_number =~ s/^\s+|\s+$//g;
+    return length $serial_number ? $serial_number : undef;
 }
 
 sub get_devmod_params{
@@ -111,6 +136,8 @@ sub get_redirect_processor{
         $redirect_processor = NGCP::Panel::Utils::DeviceBootstrap::Snom->new( params => $params );
     }elsif('redirect_grandstream' eq $bootstrap_method){
         $redirect_processor = NGCP::Panel::Utils::DeviceBootstrap::Grandstream->new( params => $params );
+    }elsif('redirect_grandstream_gdms' eq $bootstrap_method){
+        $redirect_processor = NGCP::Panel::Utils::DeviceBootstrap::GrandstreamGDMS->new( params => $params );
     }elsif('redirect_ale' eq $bootstrap_method){
         $redirect_processor = NGCP::Panel::Utils::DeviceBootstrap::ALE->new( params => $params );
     }elsif('http' eq $bootstrap_method){

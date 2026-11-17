@@ -8813,6 +8813,90 @@ msgstr ""
 msgid "yes"
 msgstr "si"
 
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Grandstream GAPS (deprecated)"
+msgstr "Grandstream GAPS (obsoleto)"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Grandstream GDMS"
+msgstr "Grandstream GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS username"
+msgstr "Nome utente GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Username of the Grandstream Device Management System (GDMS) account used to add the devices and configure their provisioning server."
+msgstr "Nome utente dell'account Grandstream Device Management System (GDMS) usato per aggiungere i dispositivi e configurare il loro server di provisioning."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS password"
+msgstr "Password GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Password of the GDMS account."
+msgstr "Password dell'account GDMS."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS API client ID"
+msgstr "ID client API GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Client ID of the GDMS API developer. Obtained in GDMS under API Developer."
+msgstr "ID client dello sviluppatore API di GDMS. Si ottiene in GDMS alla voce “API Developer”."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS API client secret"
+msgstr "Secret client API GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Client secret of the GDMS API developer. Obtained in GDMS under API Developer."
+msgstr "Secret dello sviluppatore API di GDMS. Si ottiene in GDMS alla voce “API Developer”."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS region"
+msgstr "Regione GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS region of the account: EU (eu.gdms.cloud) or US (www.gdms.cloud)."
+msgstr "Regione GDMS dell'account: UE (eu.gdms.cloud) o USA (www.gdms.cloud)."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "US (www.gdms.cloud)"
+msgstr "USA (www.gdms.cloud)"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "EU (eu.gdms.cloud)"
+msgstr "UE (eu.gdms.cloud)"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS organization ID"
+msgstr "ID organizzazione GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Optional GDMS organization ID. If empty, the default organization of the account is used."
+msgstr "ID organizzazione GDMS opzionale. Se vuoto, viene usata l'organizzazione predefinita dell'account."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "GDMS site ID"
+msgstr "ID sito GDMS"
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Optional GDMS site ID the devices are added to. If empty, the default site of the organization is used."
+msgstr "ID sito GDMS opzionale a cui vengono aggiunti i dispositivi. Se vuoto, viene usato il sito predefinito dell'organizzazione."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The serial number (S/N) of the device. Optional, used by Grandstream GDMS to add the device to the GDMS account."
+msgstr "Il numero di serie (S/N) del dispositivo. Opzionale, usato da Grandstream GDMS per aggiungere il dispositivo all'account GDMS."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Method to configure the provisioning server on the phone. One of http, redirect_panasonic, redirect_yealink, redirect_polycom, redirect_snom, redirect_grandstream, redirect_grandstream_gdms, redirect_ale, none."
+msgstr "Metodo per configurare il server di provisioning sul telefono. Scelta tra http, redirect_panasonic, redirect_yealink, redirect_polycom, redirect_snom, redirect_grandstream, redirect_grandstream_gdms, redirect_ale, none."
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Serial Number"
+msgstr "Numero di serie"
+
 #~ msgid "Provide this field as pre-coded value to add it to the SDP as MIME object with content-type \"application/vnd.cirpack.isdn-ext\" and \"content-disposition: signal;handling=required\" according to the German NGN interconnect specification"
 #~ msgstr "Usa questo campo come valore precodificato da aggiungere nel corpo SDP come oggetto MIME con content-type \"application/vnd.cirpack.isdn-ext\" e \"content-disposition: signal;handling=required\", in accordo con le specifiche di interconnessione NGN tedesche."
 

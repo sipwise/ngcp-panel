@@ -234,15 +234,15 @@ sub update_item {
 
     my $lines = delete $resource->{lines};
     my $old_identifier = $item->identifier;
-    unless($old_identifier eq $resource->{identifier}) {
-        my $err = NGCP::Panel::Utils::DeviceBootstrap::dispatch(
-            $c, 'register', $item, $old_identifier
-        );
-        die $err if $err;
-    }
+    my $old_serial_number = $item->serial_number;
+    $resource->{serial_number} = NGCP::Panel::Utils::DeviceBootstrap::normalize_serial_number(
+        $resource->{serial_number});
     $item->update($resource);
     $item->discard_changes;
-    
+    my $err = NGCP::Panel::Utils::DeviceBootstrap::register_on_change(
+        $c, $item, $old_identifier, $old_serial_number);
+    die $err if $err;
+
     return $item;
 }
 

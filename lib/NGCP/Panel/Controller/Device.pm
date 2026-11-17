@@ -1526,6 +1526,8 @@ sub dev_field_bootstrap :Chained('/') :PathPart('device/autoprov/bootstrap') :Ar
         $did = lc $did;
         $did =~ s/\-[a-z]+$//;
         $did =~ s/\-//g;
+        # Grandstream requests cfg<mac>.xml from its config server path
+        $did =~ s/^cfg([0-9a-f]{12})$/$1/;
         if($did =~ /^[0-9a-f]{12}$/) {
             $c->log->debug("identified bootstrap path part '$did' as valid device id");
             $id = $did;

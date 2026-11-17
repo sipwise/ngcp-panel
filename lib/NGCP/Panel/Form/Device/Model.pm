@@ -296,14 +296,15 @@ has_field 'bootstrap_method' => (
         { label => 'Yealink', value => 'redirect_yealink' },
         { label => 'Polycom', value => 'redirect_polycom' },
         { label => 'Snom', value => 'redirect_snom' },
-        { label => 'Grandstream', value => 'redirect_grandstream' },
+        { label => 'Grandstream GAPS (deprecated)', value => 'redirect_grandstream' },
+        { label => 'Grandstream GDMS', value => 'redirect_grandstream_gdms' },
         { label => 'ALE', value => 'redirect_ale' },
         { label => 'None', value => 'none' },
     ],
     default => 'http',
     element_attr => {
         rel => ['tooltip'],
-        title => ['Method to configure the provisioning server on the phone. One of http, redirect_panasonic, redirect_yealink, redirect_polycom, redirect_snom, redirect_grandstream, redirect_ale, none.'],
+        title => ['Method to configure the provisioning server on the phone. One of http, redirect_panasonic, redirect_yealink, redirect_polycom, redirect_snom, redirect_grandstream, redirect_grandstream_gdms, redirect_ale, none.'],
         javascript => ' onchange="bootstrapDynamicFields(this.options[this.selectedIndex].value);" ',
     },
 );
@@ -313,7 +314,7 @@ has_field 'bootstrap_uri' => (
     label => 'Bootstrap URI',
     default => '',
     #we don't show this field for polycom, because polycom doesn't support now any possibility to configure provisioning url via API
-    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-http ngcp-bootstrap-config-redirect_panasonic ngcp-bootstrap-config-redirect_yealink ngcp-bootstrap-config-redirect_snom ngcp-bootstrap-config-redirect_grandstream ngcp-bootstrap-config-redirect_ale/],
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-http ngcp-bootstrap-config-redirect_panasonic ngcp-bootstrap-config-redirect_yealink ngcp-bootstrap-config-redirect_snom ngcp-bootstrap-config-redirect_grandstream ngcp-bootstrap-config-redirect_grandstream_gdms ngcp-bootstrap-config-redirect_ale/],
     element_attr => {
         rel => ['tooltip'],
         title => ['Custom provisioning server URI.'],
@@ -510,6 +511,88 @@ has_field 'bootstrap_config_redirect_grandstream_password' => (
     },
 );
 
+has_field 'bootstrap_config_redirect_grandstream_gdms_user' => (
+    type => 'Text',
+    required => 0,
+    label => 'GDMS username',
+    default => '',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Username of the Grandstream Device Management System (GDMS) account used to add the devices and configure their provisioning server.'],
+    },
+);
+has_field 'bootstrap_config_redirect_grandstream_gdms_password' => (
+    type => 'Text',
+    required => 0,
+    label => 'GDMS password',
+    default => '',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Password of the GDMS account.'],
+    },
+);
+has_field 'bootstrap_config_redirect_grandstream_gdms_client_id' => (
+    type => 'Text',
+    required => 0,
+    label => 'GDMS API client ID',
+    default => '',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Client ID of the GDMS API developer. Obtained in GDMS under API Developer.'],
+    },
+);
+has_field 'bootstrap_config_redirect_grandstream_gdms_client_secret' => (
+    type => 'Text',
+    required => 0,
+    label => 'GDMS API client secret',
+    default => '',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Client secret of the GDMS API developer. Obtained in GDMS under API Developer.'],
+    },
+);
+has_field 'bootstrap_config_redirect_grandstream_gdms_server' => (
+    type => 'Select',
+    required => 0,
+    label => 'GDMS region',
+    options => [
+        { label => 'EU (eu.gdms.cloud)', value => 'eu.gdms.cloud' },
+        { label => 'US (www.gdms.cloud)', value => 'www.gdms.cloud' },
+    ],
+    default => 'eu.gdms.cloud',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['GDMS region of the account: EU (eu.gdms.cloud) or US (www.gdms.cloud).'],
+    },
+);
+has_field 'bootstrap_config_redirect_grandstream_gdms_org_id' => (
+    type => 'Text',
+    required => 0,
+    label => 'GDMS organization ID',
+    default => '',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Optional GDMS organization ID. If empty, the default organization of the account is used.'],
+    },
+);
+has_field 'bootstrap_config_redirect_grandstream_gdms_site_id' => (
+    type => 'Text',
+    required => 0,
+    label => 'GDMS site ID',
+    default => '',
+    wrapper_class => [qw/ngcp-devicetype ngcp-devicetype-phone ngcp-bootstrap-config ngcp-bootstrap-config-redirect_grandstream_gdms/],
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['Optional GDMS site ID the devices are added to. If empty, the default site of the organization is used.'],
+    },
+);
+
 has_field 'bootstrap_config_redirect_ale_user' => (
     type => 'Text',
     required => 0,
@@ -543,7 +626,7 @@ has_field 'save' => (
 has_block 'fields' => (
     tag => 'div',
     class => [qw/modal-body/],
-    render_list => [qw/vendor model type extensions_num connectable_models linerange linerange_add bootstrap_method bootstrap_uri bootstrap_config_http_sync_method bootstrap_config_http_sync_uri bootstrap_config_http_sync_params bootstrap_config_redirect_panasonic_user bootstrap_config_redirect_panasonic_password bootstrap_config_redirect_yealink_user bootstrap_config_redirect_yealink_password bootstrap_config_redirect_polycom_user bootstrap_config_redirect_polycom_password bootstrap_config_redirect_polycom_profile bootstrap_config_redirect_snom_user bootstrap_config_redirect_snom_password bootstrap_config_redirect_snom_profile bootstrap_config_redirect_snom_product_family bootstrap_config_redirect_grandstream_user bootstrap_config_redirect_grandstream_password bootstrap_config_redirect_ale_user bootstrap_config_redirect_ale_password front_image front_thumbnail mac_image/],
+    render_list => [qw/vendor model type extensions_num connectable_models linerange linerange_add bootstrap_method bootstrap_uri bootstrap_config_http_sync_method bootstrap_config_http_sync_uri bootstrap_config_http_sync_params bootstrap_config_redirect_panasonic_user bootstrap_config_redirect_panasonic_password bootstrap_config_redirect_yealink_user bootstrap_config_redirect_yealink_password bootstrap_config_redirect_polycom_user bootstrap_config_redirect_polycom_password bootstrap_config_redirect_polycom_profile bootstrap_config_redirect_snom_user bootstrap_config_redirect_snom_password bootstrap_config_redirect_snom_profile bootstrap_config_redirect_snom_product_family bootstrap_config_redirect_grandstream_user bootstrap_config_redirect_grandstream_password bootstrap_config_redirect_grandstream_gdms_user bootstrap_config_redirect_grandstream_gdms_password bootstrap_config_redirect_grandstream_gdms_client_id bootstrap_config_redirect_grandstream_gdms_client_secret bootstrap_config_redirect_grandstream_gdms_server bootstrap_config_redirect_grandstream_gdms_org_id bootstrap_config_redirect_grandstream_gdms_site_id bootstrap_config_redirect_ale_user bootstrap_config_redirect_ale_password front_image front_thumbnail mac_image/],
 );
 
 has_block 'actions' => (

@@ -6,7 +6,7 @@ use Data::Dumper;
 
 use JSON;
 use HTTP::Request::Common;
-use IPC::Run3;
+use Digest::SHA qw/hmac_sha1_hex/;
 
 extends 'NGCP::Panel::Utils::DeviceBootstrap::VendorRPC';
 
@@ -104,12 +104,8 @@ sub get_request_sign{
     my $key = $self->params->{credentials}->{password};
     $time //= $self->get_server_time();
     my $str2sign = $request.$time;
-    my ($sign,$sign_error);
-    my $cmd = "openssl sha1 -hmac '$key' -binary|xxd -p";
-    #sig=$(echo -n $str2sign | openssl sha1 -hmac $key -binary|xxd -p)
-    #run3 \@cmd, \$in, \$out, \$err;
-    run3 $cmd, \$str2sign, \$sign, \$sign_error;
-    $sign=~s/\n//g;
+    # same as: echo -n $str2sign | openssl sha1 -hmac $key -binary | xxd -p
+    my $sign = hmac_sha1_hex($str2sign, $key // '');
     return ($sign, $time);
 }
 1;

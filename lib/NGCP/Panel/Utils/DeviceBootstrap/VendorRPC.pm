@@ -45,7 +45,7 @@ has '_ua' => (
         my $self = shift;
 
         my $c = $self->params->{c};
-        my $vendor = lc($self->params->{vendor} // '');
+        my $vendor = lc($self->ssl_vendor_key // '');
         my ($verify_ssl, $verify_ssl_hostname) = (1,1);
         if ($c && $vendor) {
             
@@ -72,6 +72,13 @@ has '_ua' => (
         return $ua;
     }
 );
+
+# name matched against the deviceprovisioning skip_vendor_ssl_verify and
+# skip_vendor_ssl_verify_hostname lists
+sub ssl_vendor_key{
+    my ($self) = @_;
+    return lc($self->params->{vendor} // '');
+}
 
 sub redirect_server_call{
     my ($self, $action) = @_;

@@ -1741,6 +1741,8 @@ sub pbx_device_create :Chained('base') :PathPart('pbx/device/create') :Args(0) {
                     profile_id => $profile_id,
                     identifier => $identifier,
                     station_name => $station_name,
+                    serial_number => NGCP::Panel::Utils::DeviceBootstrap::normalize_serial_number(
+                        $form->values->{serial_number}),
                 });
                 if($fdev->profile->config->device->bootstrap_method eq "redirect_yealink") {
                     my @chars = ("A".."Z", "a".."z", "0".."9");
@@ -1864,22 +1866,22 @@ sub pbx_device_edit :Chained('pbx_device_base') :PathPart('edit') :Args(0) {
                     $identifier =~ s/\://g;
                 }
                 my $old_identifier = $fdev->identifier;
+                my $old_serial_number = $fdev->serial_number;
                 my $profile_id = $form->values->{profile_id};
                 $fdev->update({
                     profile_id => $profile_id,
                     identifier => $identifier,
                     station_name => $station_name,
+                    serial_number => NGCP::Panel::Utils::DeviceBootstrap::normalize_serial_number(
+                        $form->values->{serial_number}),
                 });
 
-                unless($fdev->identifier eq $old_identifier) {
-                    $err = NGCP::Panel::Utils::DeviceBootstrap::dispatch(
-                        $c, 'register', $fdev, $old_identifier);
-                }
+                $err = NGCP::Panel::Utils::DeviceBootstrap::register_on_change(
+                    $c, $fdev, $old_identifier, $old_serial_number);
+                die $err if $err;
 
-                unless($err) {
-                    $fdev->autoprov_field_device_lines->delete_all;
-                    $err = $c->forward('pbx_device_lines_update', [$schema, $fdev, [$form->field('line')->fields]]);
-                }
+                $fdev->autoprov_field_device_lines->delete_all;
+                $err = $c->forward('pbx_device_lines_update', [$schema, $fdev, [$form->field('line')->fields]]);
 
             });
             unless($err) {

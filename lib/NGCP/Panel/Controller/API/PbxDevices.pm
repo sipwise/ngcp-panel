@@ -271,6 +271,8 @@ sub POST :Allow {
                     contract_id => $customer->id,
                     identifier => $resource->{identifier},
                     station_name => $resource->{station_name},
+                    serial_number => NGCP::Panel::Utils::DeviceBootstrap::normalize_serial_number(
+                        $resource->{serial_number}),
                 });
             if($dev_model->bootstrap_method eq "redirect_yealink") {
                 my @chars = ("A".."Z", "a".."z", "0".."9");

@@ -208,6 +208,54 @@ foreach my $type(qw/extension phone/){
         $test_machine->request_delete($location);
     }
 }
+# Grandstream GDMS: login in autoprov_redirect_credentials, API client and
+# region/organization/site as sync parameters. Saving a model doesn't call GDMS.
+{
+    my $t = time;
+    my %gdms = (
+        bootstrap_config_redirect_grandstream_gdms_user          => 'gdms_user_'.$t,
+        bootstrap_config_redirect_grandstream_gdms_password      => 'gdms_pass_'.$t,
+        bootstrap_config_redirect_grandstream_gdms_client_id     => '1'.$t,
+        bootstrap_config_redirect_grandstream_gdms_client_secret => 'gdms_secret_'.$t,
+        bootstrap_config_redirect_grandstream_gdms_server        => 'eu.gdms.cloud',
+        bootstrap_config_redirect_grandstream_gdms_org_id        => '12',
+        bootstrap_config_redirect_grandstream_gdms_site_id       => '34',
+    );
+    my ($res) = $test_machine->check_item_post(sub{
+        my $data = shift;
+        $data->{json}->{model} = 'api_test gdms_redirect_'.$t;
+        $data->{json}->{vendor} = 'Grandstream';
+        $data->{json}->{type} = 'phone';
+        $data->{json}->{bootstrap_method} = 'redirect_grandstream_gdms';
+        @{$data->{json}}{keys %gdms} = values %gdms;
+    });
+    is($res->code, 201, "create redirect_grandstream_gdms model");
+    my $location = $res->header('Location');
+    ok($location, "check location of the created redirect_grandstream_gdms model");
+    if($location){
+        my (undef, $item) = $test_machine->check_item_get($location);
+        is($item->{bootstrap_method}, 'redirect_grandstream_gdms', "check GDMS bootstrap_method");
+        foreach my $field(sort keys %gdms){
+            is($item->{$field}, $gdms{$field}, "check $field returned by GET");
+        }
+        my ($patch_res) = $test_machine->request_patch(
+            [ { op => 'replace', path => '/bootstrap_config_redirect_grandstream_gdms_site_id', value => '56' } ],
+            $location,
+        );
+        is($patch_res->code, 200, "patch GDMS site id");
+        (undef, $item) = $test_machine->check_item_get($location);
+        is($item->{bootstrap_config_redirect_grandstream_gdms_site_id}, '56', "check patched GDMS site id");
+        foreach my $field(grep { !/_site_id$/ } sort keys %gdms){
+            is($item->{$field}, $gdms{$field}, "check $field preserved after PATCH");
+        }
+        ($patch_res) = $test_machine->request_patch(
+            [ { op => 'replace', path => '/bootstrap_config_redirect_grandstream_gdms_server', value => 'gdms.example.org' } ],
+            $location,
+        );
+        is($patch_res->code, 422, "check invalid GDMS region rejected");
+        $test_machine->request_delete($location);
+    }
+}
 # bootstrap methods other than redirect_* have no credentials fields at all
 {
     my $location = $connactable_devices->{phone}->{data}->[0]->{location};

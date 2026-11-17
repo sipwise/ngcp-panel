@@ -53,6 +53,17 @@ has_field 'station_name' => (
     },
 );
 
+has_field 'serial_number' => (
+    type => 'Text',
+    required => 0,
+    maxlength => 64,
+    label => 'Serial Number',
+    element_attr => {
+        rel => ['tooltip'],
+        title => ['The serial number (S/N) of the device. Optional, used by Grandstream GDMS to add the device to the GDMS account.']
+    },
+);
+
 has_field 'line' => (
     type => 'Repeatable',
     label => 'Lines/Keys',
@@ -132,7 +143,7 @@ has_field 'save' => (
 has_block 'fields' => (
     tag => 'div',
     class => [qw/modal-body/],
-    render_list => [qw/profile_id identifier station_name line/],
+    render_list => [qw/profile_id identifier station_name serial_number line/],
 );
 
 has_block 'actions' => (
