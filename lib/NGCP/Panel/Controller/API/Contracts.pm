@@ -82,19 +82,11 @@ sub query_params {
             query => {
                 first => sub {
                     my ($q,$c) = @_;
-                    my $except = $c->req->query_params->{reseller_assigned_except};
-                    my $used_rs = $c->model('DB')->resultset('resellers')->search_rs(
-                        is_int($except) ? { 'me.id' => { '!=' => $except } } : {},
-                    );
-                    my $used = $used_rs->get_column('contract_id')->as_query;
+                    my $used = $c->model('DB')->resultset('resellers')->get_column('contract_id')->as_query;
                     { 'me.id' => { (is_true($q) ? '-in' : '-not_in') => $used } };
                 },
                 second => sub {},
             },
-        },
-        {
-            param => 'reseller_assigned_except',
-            description => 'Used together with reseller_assigned: the contract of the reseller with this id is treated as not used by a reseller (e.g. to keep the current contract when editing a reseller)',
         },
         {
             param => 'contact_email',

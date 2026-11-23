@@ -1126,6 +1126,15 @@ sub item_rs {
 sub add_id_to_query_params {
     my ($self, $c, $query_params) = @_;
 
+    unless (any { ($_->{param} // '') eq 'include_id' } @{$query_params}) {
+        # no query/query_type: skipped by the filter loop, applied by
+        # apply_include_id_query_param() after all other filters
+        unshift @{$query_params}, {
+            param => 'include_id',
+            description => 'Always include the resource with this ID in the collection, even if it does not match the other filters',
+        };
+    }
+
     if (any { exists $_->{id} } @{$query_params}) {
         return;
     }
@@ -1137,6 +1146,26 @@ sub add_id_to_query_params {
     };
 
     return;
+}
+
+sub apply_include_id_query_param {
+    my ($self, $c, $base_rs, $item_rs) = @_;
+
+    my $include_id = $c->req->query_params->{include_id};
+    return $item_rs unless is_int($include_id);
+
+    # the base rs is scoped by _item_rs (roles, reseller, ...), so this
+    # can never return an item the caller would not see anyway
+    my @pk = $base_rs->result_source->primary_columns;
+    return $item_rs unless scalar @pk == 1;
+    my $id_col = $base_rs->current_source_alias.'.'.$pk[0];
+
+    return $base_rs->search({
+        -or => [
+            $id_col => { -in => $item_rs->get_column($id_col)->as_query },
+            $id_col => $include_id,
+        ],
+    });
 }
 
 sub apply_query_params {
@@ -1151,6 +1180,7 @@ sub apply_query_params {
         $self->add_id_to_query_params($c, $query_params);
     }
 
+    my $base_rs = $item_rs;
     my $form = $self->get_form($c);
 
     foreach my $param (reverse _get_sorted_query_params($c,$query_params)) {
@@ -1182,6 +1212,8 @@ sub apply_query_params {
     return $item_rs if $skip_expand_filter;
 
     $item_rs = $self->apply_expand_query_params($c, $form, $item_rs);
+
+    $item_rs = $self->apply_include_id_query_param($c, $base_rs, $item_rs);
 
     return $item_rs;
 }
