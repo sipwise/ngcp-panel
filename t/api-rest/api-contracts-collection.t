@@ -133,7 +133,52 @@ $test_machine->http_code_msg(201, "Check that we can create contracts if there a
 $test_machine->check_get2put({ignore_fields => [qw/modify_timestamp create_timestamp/]});
 $test_machine->check_bundle();
 
+{
+    # reseller_assigned / reseller_assigned_except filters
+    my %ext;
+    my %contract_id;
+    foreach my $k (qw/assigned free/) {
+        $data = clone $test_machine->DATA_ITEM;
+        $data->{billing_profile_id} = $bp_no_prepaid->{content}->{id};
+        $data->{external_id} = $ext{$k} = "api_test reseller_assigned $k ".time().Test::FakeData::seq;
+        ($res,$content) = $test_machine->request_post( $data );
+        $test_machine->http_code_msg(201, "create reseller contract '$k'", $res, $content);
+        $contract_id{$k} = $test_machine->get_id_from_location($res->header('Location'));
+    }
 
+    ($res,$content) = $test_machine->request_post( {
+        contract_id => $contract_id{assigned},
+        name        => "api_test reseller_assigned ".time().Test::FakeData::seq,
+        status      => 'active',
+    }, '/api/resellers/' );
+    $test_machine->http_code_msg(201, "create reseller using contract 'assigned'", $res, $content);
+    my $reseller_id = $test_machine->get_id_from_location($res->header('Location'));
+
+    my $count = sub {
+        my ($k, $filter) = @_;
+        my $ext = $ext{$k};
+        $ext =~ s/ /%20/g;
+        my ($r,$c) = $test_machine->request_get("/api/contracts/?external_id=$ext&$filter");
+        $test_machine->http_code_msg(200, "GET contracts with $filter", $r, $c);
+        return $c->{total_count};
+    };
+
+    is($count->('assigned', 'reseller_assigned=0'), 0, "reseller_assigned=0 excludes used contract");
+    is($count->('free',     'reseller_assigned=0'), 1, "reseller_assigned=0 includes unused contract");
+    is($count->('assigned', 'reseller_assigned=1'), 1, "reseller_assigned=1 includes used contract");
+    is($count->('free',     'reseller_assigned=1'), 0, "reseller_assigned=1 excludes unused contract");
+    is($count->('assigned', "reseller_assigned=0&reseller_assigned_except=$reseller_id"), 1,
+        "reseller_assigned=0 with reseller_assigned_except includes the excepted reseller's contract");
+    is($count->('free',     "reseller_assigned=0&reseller_assigned_except=$reseller_id"), 1,
+        "reseller_assigned=0 with reseller_assigned_except still includes unused contract");
+    is($count->('assigned', "reseller_assigned_except=$reseller_id"), 1,
+        "reseller_assigned_except alone does not filter");
+
+    ($res,$content) = $test_machine->request_patch(
+        [ { op => 'replace', path => '/status', value => 'terminated' } ],
+        "/api/resellers/$reseller_id" );
+    $test_machine->http_code_msg(200, "terminate test reseller", $res, $content);
+}
 
 $fake_data->clear_test_data_all();
 $test_machine->clear_test_data_all();

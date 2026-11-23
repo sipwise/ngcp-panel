@@ -77,6 +77,26 @@ sub query_params {
             },
         },
         {
+            param => 'reseller_assigned',
+            description => 'Filter for contracts that are (1) or are not (0) used by a reseller',
+            query => {
+                first => sub {
+                    my ($q,$c) = @_;
+                    my $except = $c->req->query_params->{reseller_assigned_except};
+                    my $used_rs = $c->model('DB')->resultset('resellers')->search_rs(
+                        is_int($except) ? { 'me.id' => { '!=' => $except } } : {},
+                    );
+                    my $used = $used_rs->get_column('contract_id')->as_query;
+                    { 'me.id' => { (is_true($q) ? '-in' : '-not_in') => $used } };
+                },
+                second => sub {},
+            },
+        },
+        {
+            param => 'reseller_assigned_except',
+            description => 'Used together with reseller_assigned: the contract of the reseller with this id is treated as not used by a reseller (e.g. to keep the current contract when editing a reseller)',
+        },
+        {
             param => 'contact_email',
             description => 'Filter for contracts whose contact has a specific email address',
             query => {
