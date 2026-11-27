@@ -13,6 +13,7 @@ use NGCP::Panel::Utils::ValidateJSON qw();
 require Catalyst::ActionRole::ACL;
 require NGCP::Panel::Role::HTTPMethods;
 require Catalyst::ActionRole::RequireSSL;
+use NGCP::Panel::Utils::TaskAgent;
 use NGCP::Panel::Utils::XMLDispatcher;
 
 sub allowed_methods{
@@ -97,9 +98,16 @@ sub DELETE :Allow {
             $prov_domain->delete;
         }
 
+        my $domain_name = $domain->domain;
         $domain->delete;
 
         $guard->commit;
+
+        try {
+            NGCP::Panel::Utils::TaskAgent::delete_domain_permanent_locations($c, $domain_name);
+        } catch($e) {
+            $c->log->error("Failed to remove the permanent registrations of domain $domain_name: $e");
+        }
 
         try {
             NGCP::Panel::Utils::XMLDispatcher::sip_domain_reload($c) if $sip_reload;

@@ -10,6 +10,7 @@ use NGCP::Panel::Form;
 use NGCP::Panel::Utils::Message;
 use NGCP::Panel::Utils::Navigation;
 use NGCP::Panel::Utils::Preferences;
+use NGCP::Panel::Utils::TaskAgent;
 use NGCP::Panel::Utils::XMLDispatcher;
 
 sub auto :Does(ACL) :ACLDetachTo('/denied_page') :AllowedRole(admin) :AllowedRole(reseller) :AllowedRole(ccareadmin) :AllowedRole(ccare)  {
@@ -320,6 +321,12 @@ sub delete_domain :Chained('base') :PathPart('delete') :Args(0) {
         );
         $c->response->redirect($c->uri_for());
         return;
+    }
+
+    try {
+        NGCP::Panel::Utils::TaskAgent::delete_domain_permanent_locations($c, $domain);
+    } catch ($e) {
+        $c->log->error("Failed to remove the permanent registrations of domain $domain: $e");
     }
 
     try {
