@@ -1,3 +1,10 @@
+ngcp-panel (26.3.1.7+0~mr26.3.1.7) unstable; urgency=medium
+
+  [ Marco Capetta ]
+  * [131cc8e] MT#65749 select the LB of the socket site for permanent registrations
+
+ -- Sipwise Jenkins Builder <jenkins@sipwise.com>  Mon, 30 Nov 2026 11:35:24 +0100
+
 ngcp-panel (26.3.1.6+0~mr26.3.1.6) unstable; urgency=medium
 
   [ Kirill Solomko ]
