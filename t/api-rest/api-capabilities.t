@@ -218,7 +218,7 @@ diag("test capabilities as pbx subscriber");
     $sub_res->test_put(
         name => 'assign subscriber profile',
         item => $ref->data('my_pbx_subscriber'),
-        skip_test_fields => [qw/modify_timestamp/],
+        skip_test_fields => [qw/modify_timestamp webpassword/],
         data_replace => [[
             {
                 field => 'profile_set_id',
@@ -329,7 +329,7 @@ diag("test capabilities as pbx subscriber");
     $sub_res->test_put(
         name => 'unassign subscriber profile',
         item => $ref->data('my_pbx_subscriber'),
-        skip_test_fields => [qw/modify_timestamp/],
+        skip_test_fields => [qw/modify_timestamp webpassword/],
         data_replace => [[
             { field => 'profile_set_id', value => undef },
             { field => 'profile_id', value => undef },

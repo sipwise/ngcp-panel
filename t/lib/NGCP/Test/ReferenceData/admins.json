@@ -7,6 +7,7 @@
             "reseller_id": 1,
             "login": "superadmin_${sid}",
             "password": "superadmin_${sid}",
+            "is_active": true,
             "is_superuser": true,
             "is_master": true
         }
@@ -19,6 +20,7 @@
             "reseller_id": 1,
             "login": "roadmin_${sid}",
             "password": "roadmin_${sid}",
+            "is_active": true,
             "read_only": true
         }
     },
@@ -30,6 +32,7 @@
             "reseller_id": "${reseller}",
             "login": "mstreselleradmin_${sid}",
             "password": "mstreselleradmin_${sid}",
+            "is_active": true,
             "is_master": true
         }
     },
@@ -41,6 +44,7 @@
             "reseller_id": "${reseller}",
             "login": "stdreselleradmin_${sid}",
             "password": "stdreselleradmin_${sid}",
+            "is_active": true,
             "is_master": false
         }
     }

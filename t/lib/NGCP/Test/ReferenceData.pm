@@ -335,6 +335,10 @@ sub data {
                     $res->status_line."\n";
             }
             my $data = from_json($res->decoded_content);
+            # keep write-only fields like passwords, they are not returned since TT#78557
+            foreach my $field (keys %{ $ref->{data} }) {
+                $data->{$field} = $ref->{data}->{$field} unless exists $data->{$field};
+            }
             $self->_dependstree->{$name}->{data} = $data;
             $self->_test->debug("$name now fully fetched yet\n");
             $self->_dependstree->{$name}->{meta}->{full} = 1;

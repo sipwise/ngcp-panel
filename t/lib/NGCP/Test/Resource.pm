@@ -525,8 +525,11 @@ sub _test_item {
         ok(exists $links{$link}, "$name - existence of link $link in reference");
         $self->_inc_test_count;
         delete $links{$link};
-        ok($self->_test_link($item->{_links}->{$link}->{href}, $name), "$name - follow link to $link");
-        $self->_inc_test_count;
+        my $rel = $item->{_links}->{$link};
+        foreach my $l (ref $rel eq 'ARRAY' ? @{ $rel } : ($rel)) {
+            ok($self->_test_link($l->{href}, $name), "$name - follow link to $link");
+            $self->_inc_test_count;
+        }
     }
     if(!ok(keys %links == 0, "$name - missing links")) {
         diag("missing links: " . join(", ", keys %links));

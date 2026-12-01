@@ -20,7 +20,8 @@
         "data": {
             "reseller_id": "${reseller}",
             "login": "reseller_${sid}",
-            "password": "reseller_${sid}"
+            "password": "reseller_${sid}",
+            "is_active": true
         }
     }
 ]
