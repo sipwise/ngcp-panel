@@ -5,7 +5,7 @@ FROM docker.mgm.sipwise.com/sipwise-trixie:latest
 # is updated with the current date. It will force refresh of all
 # of the base images and things like `apt-get update` won't be using
 # old cached versions when the Dockerfile is built.
-ENV REFRESHED_AT=2026-01-30
+ENV REFRESHED_AT=2026-12-01
 
 # files that get-code generates
 COPY t/api-rest/sources.list.d/builddeps.list /etc/apt/sources.list.d/
@@ -22,6 +22,7 @@ RUN apt-get install --assume-yes \
         libjson-pointer-perl \
         lsof \
         net-tools \
+        sox \
         vim-tiny \
         wget
 
