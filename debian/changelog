@@ -1,3 +1,10 @@
+ngcp-panel (12.5.1.70+0~mr12.5.1.70) unstable; urgency=medium
+
+  [ Kirill Solomko ]
+  * [e4ffa7d] MT#66601 preferences: respect exposure for sub roles
+
+ -- Sipwise Jenkins Builder <jenkins@sipwise.com>  Tue, 01 Dec 2026 17:21:00 +0100
+
 ngcp-panel (12.5.1.69+0~mr12.5.1.69) unstable; urgency=medium
 
   [ Marco Capetta ]
