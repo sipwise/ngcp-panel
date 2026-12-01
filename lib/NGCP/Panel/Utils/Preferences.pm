@@ -525,6 +525,13 @@ sub update_preferences {
         $full_rs = $elem->voip_contract_preferences->search_rs(
                     { location_id => $c->request->param('location_id') || undef },
                     undef);
+        if ($c->user->roles eq 'subscriberadmin') {
+            $full_rs = $full_rs->search_rs({
+                'attribute.expose_to_customer' => 1,
+            },{
+                join => 'attribute',
+            });
+        }
         $pref_type = 'contract_pref';
         $reseller_id = $item->contact->reseller_id;
     } elsif($type eq "pbxdevicemodels") {
@@ -730,6 +737,12 @@ sub update_preferences {
 
         if ($has_profile && !$profile_allowed_attrs{$meta->id}) {
             &$err_code(HTTP_UNPROCESSABLE_ENTITY, "The entity could not be processed: A pointer that references a non-existent value (pointer: /$pref)", "requested profile preference '$pref' is not enabled");
+            return;
+        }
+
+        if (($c->user->roles eq 'subscriberadmin' && !$meta->expose_to_customer) ||
+            ($c->user->roles eq 'subscriber' && !$meta->expose_to_subscriber)) {
+            &$err_code(HTTP_UNPROCESSABLE_ENTITY, "The entity could not be processed: A pointer that references a non-existent value (pointer: /$pref)", "requested preference '$pref' is not exposed to role '" . $c->user->roles . "'");
             return;
         }
 
