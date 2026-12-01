@@ -7,7 +7,7 @@ use Sipwise::Base;
 use NGCP::Panel::Utils::Generic qw(:all);
 
 use DBIx::Class::Exception;
-use List::Util qw(any none);
+use List::Util qw(any none uniq);
 use String::MkPasswd;
 use NGCP::Panel::Utils::Auth;
 use NGCP::Panel::Utils::DateTime;
@@ -1799,7 +1799,7 @@ sub manage_pbx_groups{
             my(@added_ids, @deleted_ids, %existent_hash, %requested_hash);
             @requested_hash{@$group_ids} = @$group_ids;
             @existent_hash{@$ids_existent} = @$ids_existent;
-            @added_ids = grep { !exists $existent_hash{$_} } keys %requested_hash;
+            @added_ids = uniq grep { !exists $existent_hash{$_} } @$group_ids;
             @deleted_ids = grep { !exists $requested_hash{$_} } keys %existent_hash;
 
             my $subscriber_uri  = get_pbx_group_member_name( subscriber => $subscriber );
