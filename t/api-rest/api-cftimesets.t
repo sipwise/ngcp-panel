@@ -43,7 +43,8 @@ $test_machine->check_bundle();
 #test cyclic wday input
     diag("Cyclic wday input;\n\n");
     $test_machine->check_create_correct(1,sub{
-        $_[0]->{wday} = '6-1';
+        $_[0]->{name} .= ' cyclic';
+        $_[0]->{times}->[0]->{wday} = '6-1';
     });
 }
 

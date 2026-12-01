@@ -20,7 +20,7 @@ $fake_data->set_data_from_script({
         data => {
             label         => "Custom pbx device model preference",
             description   => "Custom pbx device model preference description",
-            attribute     => "123123123123123api_test",
+            attribute     => "api_test",
             fielddev_pref => 1,
             max_occur     => 1,
             data_type     => 'enum',

@@ -89,6 +89,8 @@ my %customer_map = ();
     is($res->code, 200, "fetch PUT test customerfraudpreferences");
     my $customerfraudpreferences = JSON::from_json($res->decoded_content);
     delete $customerfraudpreferences->{_links};
+    # current_* hold the values in effect after the billing profile fallback, they are not checked here
+    delete @{$customerfraudpreferences}{grep { /^current_/ } keys %$customerfraudpreferences};
 
     is_deeply($customerfraudpreferences,{
         fraud_interval_limit => undef,
@@ -114,6 +116,7 @@ my %customer_map = ();
     is($res->code, 200, "fetch PUT test customerfraudpreferences");
     $customerfraudpreferences = JSON::from_json($res->decoded_content);
     delete $customerfraudpreferences->{_links};
+    delete @{$customerfraudpreferences}{grep { /^current_/ } keys %$customerfraudpreferences};
 
     is_deeply($customerfraudpreferences,{
         fraud_interval_limit => 2,
@@ -148,6 +151,7 @@ $t++;
     is($res->code, 200, "fetch PATCHED test customerfraudpreferences");
     my $customerfraudpreferences = JSON::from_json($res->decoded_content);
     delete $customerfraudpreferences->{_links};
+    delete @{$customerfraudpreferences}{grep { /^current_/ } keys %$customerfraudpreferences};
 
     is_deeply($customerfraudpreferences,{
         fraud_interval_limit => undef,
@@ -173,6 +177,7 @@ $t++;
     is($res->code, 200, "fetch PATCHED test customerfraudpreferences");
     $customerfraudpreferences = JSON::from_json($res->decoded_content);
     delete $customerfraudpreferences->{_links};
+    delete @{$customerfraudpreferences}{grep { /^current_/ } keys %$customerfraudpreferences};
 
     is_deeply($customerfraudpreferences,{
         fraud_interval_limit => 2,

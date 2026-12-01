@@ -117,6 +117,8 @@ $test_machine->check_patch2get({
     ] , $pbxsubscriberadmin->{location});
     $subscriber_test_machine->http_code_msg(200, "PATCH for /pbxsubscriberadmin/", $res);
     $pbxsubscriberadmin = $subscriber_test_machine->get_item_hal('subscribers', $pbxsubscriberadmin->{location});
+    #manually add webpassword to content since it's not returned from TT#78557
+    $pbxsubscriberadmin->{content}->{webpassword} = 'pbxadminpwd';
 
     $test_machine->set_subscriber_credentials($pbxsubscriberadmin->{content});
     $test_machine->runas('subscriber');
