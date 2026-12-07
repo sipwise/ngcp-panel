@@ -340,6 +340,51 @@ sub perform_subscriber_auth {
     return $res;
 }
 
+# Verify username/password(/otp) credentials for the given NGCP realm
+# ('admin' or 'subscriber') and authenticate the user on success.
+# Returns >0 on success, -2 if the user is banned, -3 if the OTP is
+# missing/invalid, false for invalid credentials.
+# With api => 1, the sessionless api_admin* realms are used for admins.
+# With check_domain => 1, the subscriber domain must match the given (or
+# request host) domain, as done for API http auth.
+sub authenticate_credentials {
+    my %params = @_;
+    my ($c, $realm, $user, $pass, $otp, $api, $check_domain) =
+        @params{qw/c realm user pass otp api check_domain/};
+
+    $realm //= 'admin';
+    return unless defined $user && length $user && defined $pass && length $pass;
+
+    if ($realm eq 'admin') {
+        return perform_auth(
+            c => $c,
+            user => $user,
+            pass => $pass,
+            otp => $otp,
+            realm => $api ? 'api_admin' : 'admin',
+            bcrypt_realm => $api ? 'api_admin_bcrypt' : 'admin_bcrypt',
+        );
+    } elsif ($realm eq 'subscriber') {
+        my ($u, $d) = get_user_domain($c, $user);
+        my $res = perform_subscriber_auth(
+            c => $c,
+            user => $u,
+            domain => $d,
+            pass => $pass,
+            otp => $otp,
+        );
+        if ($check_domain && $res && $res > 0 && $c->user_exists
+            && $c->user->domain->domain ne $d) {
+            $c->log->debug("subscriber auth for '$user' failed: domain check");
+            $c->user->logout;
+            return;
+        }
+        return $res;
+    }
+
+    return;
+}
+
 sub generate_client_cert {
     my ($c, $admin, $error_cb) = @_;
 

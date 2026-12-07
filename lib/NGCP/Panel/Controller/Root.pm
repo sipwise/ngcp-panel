@@ -16,23 +16,6 @@ use DateTime qw();
 use Time::HiRes qw();
 use DateTime::Format::RFC3339 qw();
 use HTTP::Status qw(:constants);
-use Crypt::Eksblowfish::Bcrypt qw/bcrypt_hash en_base64 de_base64/;
-use Data::Entropy::Algorithms qw/rand_bits/;
-
-use NGCP::Panel::Utils::Ldap qw(
-    auth_ldap_simple
-    get_user_dn
-
-    $ldapconnecterror
-    $ldapnouserdn
-    $ldapauthfailed
-    $ldapsearchfailed
-    $ldapnousersfound
-    $ldapmultipleusersfound
-    $ldapuserfound
-    $ldapauthsuccessful
-);
-
 use NGCP::Schema qw//;
 
 #
@@ -120,6 +103,12 @@ sub auto :Private {
         or $c->req->uri->path =~ m|^/changepassword/?$|
         or $c->req->uri->path =~ m|^/api/passwordreset/?$|
         or $c->req->uri->path =~ m|^/api/passwordrecovery/?$|
+        or ($c->req->uri->path =~ m|^/api/passwordchange/?$|
+            # unauthenticated password change, credentials are in the body
+            && $c->req->method eq 'POST'
+            && !$c->req->headers->header('Authorization')
+            && !$c->req->headers->header('NGCP-UserAgent')
+            && !$c->request->env->{SSL_CLIENT_M_SERIAL})
         or $c->req->uri->path =~ m|^/internalsms/receive/?$|
         or $c->req->uri->path =~ m|^/soap/intercept(\.wsdl)?/?$|i
     ) {
@@ -730,138 +719,40 @@ sub login_jwt :Chained('/') :PathPart('login_jwt') :Args(0) :Method('POST') {
             return;
         }
 
-        my ($u, $d) = NGCP::Panel::Utils::Auth::get_user_domain($c, $user);
+        my $res = NGCP::Panel::Utils::Auth::authenticate_credentials(
+            c => $c,
+            realm => $ngcp_realm,
+            user => $user,
+            pass => $pass,
+            otp => $otp,
+            api => 1,
+        );
 
-        if ($ngcp_realm eq 'admin') {
-            my $authrs = $c->model('DB')->resultset('admins')->search({
-                login => $user,
-                is_active => 1,
-            });
-
-            if ($auth_user = $authrs->first) {
-                if ($auth_user->auth_mode eq $NGCP::Panel::Utils::Auth::local_auth_method) {
-                    my $usr_salted_pass = NGCP::Panel::Utils::Auth::get_usr_salted_pass($auth_user->saltedpass, $pass);
-                    if ($usr_salted_pass ne $auth_user->saltedpass) {
-                        $c->response->status(HTTP_FORBIDDEN);
-                        $c->response->body(encode_json({
-                            code => HTTP_FORBIDDEN,
-                            message => "User not found" })."\n");
-                        $c->log->info("User not found");
-                        NGCP::Panel::Utils::Auth::log_failed_login_attempt($c, $log_user, $ngcp_realm, $d);
-                        return;
-                    }
-                } elsif ($auth_user->auth_mode eq $NGCP::Panel::Utils::Auth::ldap_auth_method) {
-                    $c->log->debug("login via ldap");
-                    my ($code,$message) = auth_ldap_simple($c,get_user_dn($c,$user),$pass);
-                    if ($code == $ldapauthfailed) {
-                        $c->response->status(HTTP_FORBIDDEN);
-                        $c->response->body(encode_json({
-                            code => HTTP_FORBIDDEN,
-                            message => "User not found" })."\n");
-                        $c->log->info("User not found");
-                        NGCP::Panel::Utils::Auth::log_failed_login_attempt($c, $log_user, $ngcp_realm, $d);
-                        return;
-                    } elsif ($code != $ldapauthsuccessful) {
-                        $c->response->status(HTTP_FORBIDDEN);
-                        $c->response->body(encode_json({
-                            code => HTTP_FORBIDDEN,
-                            message => "User not found" })."\n");
-                        $c->log->info("User not found");
-                        return; # do not log failed attempt if there was an ldap error
-                    }
-                } else {
-                    $c->log->error("unsupported auth_mode " . $auth_user->auth_mode);
-                    $c->response->status(HTTP_FORBIDDEN);
-                    $c->response->body(encode_json({
-                        code => HTTP_FORBIDDEN,
-                        message => "User not found" })."\n");
-                    $c->log->info("User not found");
-                    return;
-                }
-                if ($auth_user->enable_2fa) {
-                    if (NGCP::Panel::Utils::Auth::verify_otp($c,$auth_user->otp_secret,$otp,time())) {
-                        $auth_user->update({
-                            show_otp_registration_info => 0,
-                        }) if ($auth_user->show_otp_registration_info);
-                    } else {
-                        $c->response->status(HTTP_FORBIDDEN);
-                        $c->response->body(encode_json({
-                            code => HTTP_FORBIDDEN,
-                            message => "Invalid OTP" })."\n");
-                        $c->log->info("Invalid OTP");
-                        return; 
-                    }
-                }
-            }
-        } else {
-            my $authrs = $c->model('DB')->resultset('provisioning_voip_subscribers')->search({
-                webusername => $u,
-                'voip_subscriber.status' => 'active',
-                ($c->config->{features}->{multidomain} ? ('domain.domain' => $d) : ()),
-                'contract.status' => 'active',
-            }, {
-                join => ['domain', 'contract', 'voip_subscriber'],
-            });
-
-            if ($authrs->first) {
-                my $password = $authrs->first->webpassword;
-                if (defined $password and length($password) > 40) {
-                    my @splitted_pass = split /\$/, $password;
-                    if (scalar @splitted_pass == 3) {
-                        #password is bcrypted with lower cost
-                        my ($cost, $db_b64salt, $db_b64hash) = @splitted_pass;
-                        my $salt = de_base64($db_b64salt);
-                        my $usr_b64hash = en_base64(bcrypt_hash({
-                            key_nul => 1,
-                            cost => $cost,
-                            salt => $salt,
-                        }, $pass));
-                        if ($db_b64hash eq $usr_b64hash) {
-                            #upgrade password to bigger cost
-                            $salt = rand_bits(128);
-                            my $b64salt = en_base64($salt);
-                            my $b64hash = en_base64(bcrypt_hash({
-                                key_nul => 1,
-                                cost => NGCP::Panel::Utils::Auth::get_bcrypt_cost(),
-                                salt => $salt,
-                            }, $pass));
-                            $authrs->first->update({webpassword => $b64salt . '$' . $b64hash});
-                            $auth_user = $authrs->first;
-                        }
-                    }
-                    elsif (scalar @splitted_pass == 2) {
-                        #password is bcrypted with proper cost
-                        my ($db_b64salt, $db_b64hash) = @splitted_pass;
-                        my $salt = de_base64($db_b64salt);
-                        my $usr_b64hash = en_base64(bcrypt_hash({
-                            key_nul => 1,
-                            cost => NGCP::Panel::Utils::Auth::get_bcrypt_cost(),
-                            salt => $salt,
-                        }, $pass));
-                        $auth_user = $authrs->search({webpassword => $db_b64salt . '$' . $usr_b64hash})->first;
-                    }
-                } else {
-                    $auth_user = $authrs->search({webpassword => $pass})->first;
-                }
-
-                if (NGCP::Panel::Utils::Auth::get_subscriber_enable_2fa($c,$auth_user)) {
-                    if (NGCP::Panel::Utils::Auth::verify_otp($c,
-                            NGCP::Panel::Utils::Auth::get_subscriber_otp_secret($c,$auth_user),
-                            $otp,time())) {
-                        NGCP::Panel::Utils::Auth::set_subscriber_show_otp_registration_info($c,$auth_user,0)
-                        if NGCP::Panel::Utils::Auth::get_subscriber_show_otp_registration_info($c,$auth_user);
-                    } else {
-                        $c->response->status(HTTP_FORBIDDEN);
-                        $c->response->body(encode_json({
-                            code => HTTP_FORBIDDEN,
-                            message => "Invalid OTP" })."\n");
-                        $c->log->info("Invalid OTP");
-                        return; 
-                    }
-                }
-
-            }
+        if ($res && $res == -2) {
+            $c->response->status(HTTP_FORBIDDEN);
+            $c->response->body(encode_json({
+                code => HTTP_FORBIDDEN,
+                message => "Banned" })."\n");
+            $c->log->debug("Banned user=$log_user realm=$ngcp_realm login attempt");
+            return;
+        } elsif ($res && $res == -3) {
+            $c->response->status(HTTP_FORBIDDEN);
+            $c->response->body(encode_json({
+                code => HTTP_FORBIDDEN,
+                message => "Invalid OTP" })."\n");
+            $c->log->info("Invalid OTP");
+            return;
+        } elsif (!$res || !$c->user_exists) {
+            # failed attempt is already logged by authenticate_credentials
+            $c->response->status(HTTP_FORBIDDEN);
+            $c->response->body(encode_json({
+                code => HTTP_FORBIDDEN,
+                message => "User not found" })."\n");
+            $c->log->info("User not found");
+            return;
         }
+
+        $auth_user = $c->user->can('get_object') ? $c->user->get_object : $c->user;
     }
 
     if (! NGCP::Panel::Utils::Auth::check_max_age($c, $auth_user, $ngcp_realm)) {

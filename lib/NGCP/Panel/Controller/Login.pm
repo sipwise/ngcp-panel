@@ -377,35 +377,14 @@ sub change_password :Chained('/') :PathPart('changepassword') Args(0) {
         } else {
             $c->log->debug("Password change user=$user, pass=****, realm=$realm");
         }
-        my $res;
-        my ($u, $d, $t);
-        if($realm eq 'admin') {
-            $res = NGCP::Panel::Utils::Auth::perform_auth(
-                c => $c,
-                user => $user,
-                pass => $pass,
-                otp => $otp,
-                realm => 'admin',
-                bcrypt_realm => 'admin_bcrypt',
-            );
-        } elsif($realm eq 'subscriber') {
-            ($u, $d, $t) = split /\@/, $user;
-            if(defined $t) {
-                # in case username is an email address
-                $u = $u . '@' . $d;
-                $d = $t;
-            }
-            unless(defined $d) {
-                $d = $c->req->uri->host;
-            }
-            $res = NGCP::Panel::Utils::Auth::perform_subscriber_auth(
-                c => $c,
-                user => $u,
-                domain => $d,
-                pass => $pass,
-                otp => $otp,
-            );
-        }
+        my ($u, $d) = NGCP::Panel::Utils::Auth::get_user_domain($c, $user);
+        my $res = NGCP::Panel::Utils::Auth::authenticate_credentials(
+            c => $c,
+            realm => $realm,
+            user => $user,
+            pass => $pass,
+            otp => $otp,
+        );
 
         if(defined $res && $res == -3) {
             $form = NGCP::Panel::Form::get("NGCP::Panel::Form::PasswordChangeOtp", $c);
