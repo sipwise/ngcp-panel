@@ -247,6 +247,10 @@ msgid "A PCRE regex matching against the specified field (e.g. '^sip:.+@example\
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "A PCRE regular expression matched against the destination number in E.164 format, eg. ^431.+$ to match all numbers in Vienna."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "A PCRE regular expression the dialed number (CDR 'destination user in') has to match in case of 'outgoing' direction, or the inbound number (CDR 'source cli') in case of 'incoming' direction."
 msgstr ""
 
@@ -316,6 +320,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "A general purpose parameter, which is reflected in CDRs of this subscriber either as source_gpp9 or destination_gpp9, depending on the call direction."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "A human readable name identifying this device within the customer."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -911,11 +919,23 @@ msgid "An Array of source CLI patterns"
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An arbitrary description of this LNP carrier entry."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An arbitrary description of this pattern."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "An array of PBX group ids this subscriber belongs to."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "An array of PBX subscriber ids belonging to this group."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An array of access control entries deciding which mails may send faxes, each containing the keys from_email, received_from and destination."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -932,6 +952,14 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "An array of destinations, each containing the keys \"destination\", \"timeout\", \"priority\". \"destination\" is an address to forward a call. \"timeout\" is the durationin seconds, how long to try this destination before the call is forwarded to the next destination or given up. \"priority\" is an order of this destiation among others destinations for this forward type. \"simple_destination\" is not a control field and is used only for representation purposes as a simple destination format, e.g. \"4312345\" if it is a number, or \"user@domain\" if it is a URI"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An array of email addresses to notify when the secret key is renewed, each containing the key destination."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An array of fax delivery destinations, each containing the keys destination, filetype, incoming, outgoing and received."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -971,6 +999,10 @@ msgid "An array of subscriber preference names the subscriber can control."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An array of the secretary numbers acting for this manager, each containing the key number."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "An array of time definitions with a number of optional and mandatory keys."
 msgstr ""
 
@@ -991,6 +1023,10 @@ msgid "An external ID to identify the top-up request in the top-up log."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An iCalendar (ics) file to import the time set events from, up to 64MB. Send it as a multipart/form-data part."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "An internal flag for the phonebook pseudo-preference feature to be able to map it do subscriber profiles. Not directly used."
 msgstr ""
 
@@ -1000,6 +1036,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "An optional emergency suffix the emergency code is mapped to."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "An optional outbound proxy to route calls to this peering server through."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -1072,6 +1112,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Assign a \"Header Rule Set\" to manipulate SIP headers based on dynamic conditions"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "At which point of the call the rule is applied. One of a_inbound, local, peer, a_outbound, b_outbound, cf_inbound or cf_outbound."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -3081,6 +3125,14 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Current lock level (readonly)"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Current password"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Current password of the user, only for unauthenticated requests."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -6252,6 +6304,18 @@ msgstr ""
 msgid "How many occurrences will be generated. Valid value is a positive integer. Can't be defined together with 'until'."
 msgstr ""
 
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "How often the secret key is renewed automatically. One of never, daily, weekly or monthly."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "How the call was reported, eg. by the subscriber via the CSC panel or by an administrator."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "How the value is compared. One of is, contains, matches or regexp."
+msgstr ""
+
 #: lib/NGCP/Panel/Controller/Customer.pm share/templates/subscriber/master.tt
 msgid "Hunt Policy"
 msgstr ""
@@ -7627,6 +7691,10 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Login name of the user, only for unauthenticated requests."
+msgstr ""
+
 #: share/templates/subscriber/master.tt
 msgid "Login to CSC"
 msgstr ""
@@ -8656,6 +8724,14 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "One of the \"call\",\"cfu\",\"cft\",\"cfb\",\"cfna\",\"cfs\",\"cfr\",\"cfo\"."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "One-time code"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "One-time code if 2FA is enabled, only for unauthenticated requests."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -9896,6 +9972,22 @@ msgstr ""
 
 #: lib/NGCP/Panel/Controller/Reseller.pm
 msgid "Read-Only"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Read-only. 1 if this set belongs to the authenticated subscriber, 0 if it belongs to another subscriber of the same customer."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Read-only. The daily lock level currently in effect, which may be inherited from the billing profile. Same values as fraud_interval_lock."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Read-only. The monthly lock level currently in effect, which may be inherited from the billing profile. Same values as fraud_interval_lock."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Read-only. The number of call forward mappings currently using this set."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -12250,6 +12342,10 @@ msgid "The IP address of the X-3 interface."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The IP address of the peering server. Either this or host must be given."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The IVR key to press for this destination"
 msgstr ""
 
@@ -12267,6 +12363,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The MAC address of the device."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The MAC address, or other unique identifier, the device uses to fetch its provisioning configuration."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -12294,6 +12394,14 @@ msgid "The SIP call-id of the recorded call."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The SIP call-id of the reported call."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The SIP domain of the subscriber. Mandatory when type is subscriber, ignored otherwise."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The SIP header field to fetch the network-provided-number from for inbound calls"
 msgstr ""
 
@@ -12307,6 +12415,14 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The SIP password for the User-Agents"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The SIP port of the peering server, up to 65535. Defaults to 5060."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The SIP transport protocol to reach the peering server. One of 1 (UDP), 2 (TCP) or 3 (TLS)."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -12458,6 +12574,10 @@ msgid "The bnumber set mode. A blacklist matches everything except numbers in th
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The body of the email. May contain template placeholders which are substituted when the mail is sent."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The call direction when to apply this fee (either for inbound or outbound calls)."
 msgstr ""
 
@@ -12539,6 +12659,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The content type this config is served as."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The context the conversation event belongs to, distinguishing eg. a subscriber's own calls from calls of a pbx group."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -12758,11 +12882,19 @@ msgid "The datetime (YYYY-MM-DD HH:mm:ss) when the billing profile is revoked."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The datetime (YYYY-MM-DD HH:mm:ss) when the call was reported as malicious."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The datetime (YYYY-MM-DD HH:mm:ss) when the cash balance underran the profile package's underrun_lock_threshold and subscribers' lock levels were set."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The datetime (YYYY-MM-DD HH:mm:ss) when the cash balance underran the profile package's underrun_profile_threshold and underrun profiles were applied."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The datetime (YYYY-MM-DD HH:mm:ss) when the reported call started."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -12826,6 +12958,10 @@ msgid "The duration of the message."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The duration of the reported call in seconds."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The duration/interval in temporal units."
 msgstr ""
 
@@ -12835,6 +12971,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The email address of the subscriber."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The email address used as the sender of messages rendered from this template."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -12914,6 +13054,10 @@ msgid "The field of the inbound SIP message to match the pattern against"
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The file name to use for the attachment, if the template produces one."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The filename of the sound file (for informational purposes only)."
 msgstr ""
 
@@ -12966,6 +13110,10 @@ msgid "The group this handle belongs to."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The hostname of the peering server, resolved at call time. Either this or ip must be given."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The human-readable display name (e.g. John Doe)"
 msgstr ""
 
@@ -12982,7 +13130,43 @@ msgid "The id of the capability."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the device configuration this profile is based on."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the device profile this device is provisioned from."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the header rule this entry belongs to. Mandatory on create."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The id of the recording session."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the reseller the customer of this fraud event belongs to."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the reseller the subscriber who reported the malicious call belongs to."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the reseller this email template belongs to. Leave empty for a system-wide template."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the reseller this time set belongs to."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the rewrite rule set to apply. Requires rwr_dp to be set as well."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The id of the subscriber owning this rule set. Empty for a reseller-wide rule set."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13150,6 +13334,14 @@ msgid "The location lookup mode"
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The lock level applied to the customer's subscribers when the daily fraud limit is exceeded. Same values as fraud_interval_lock."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The lock level applied to the customer's subscribers when the monthly fraud limit is exceeded. One of 0 (none), 1 (foreign calls), 2 (all outgoing calls), 3 (incoming and outgoing), 4 (global, including CSC) or 5 (ported, call forwarding only)."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The lock level of the subscriber."
 msgstr ""
 
@@ -13163,6 +13355,18 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The lock level to set all customer's subscribers to in case the balance underruns \"underrun_lock_threshold\"."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The login of the administrator to issue the certificate for. Defaults to the authenticated administrator, and is forced to it for read-only administrators."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The login of the administrator, or the SIP username of the subscriber, to send the password reset mail to."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The longer explanation shown for this preference in the web panel."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13194,11 +13398,27 @@ msgid "The model name of this device."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The name identifying this device profile."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The name identifying this time set among the subscriber's time sets."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The name of the Header Rule Set."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The name of the Rewrite Rule Set."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The name of the SIP header this action operates on."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The name of the SIP header, preference or AVP to match, depending on match_type."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13230,6 +13450,10 @@ msgid "The name of the invoice template."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The name of the peering server, used to identify it within its peering group."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The name of the profile package."
 msgstr ""
 
@@ -13247,6 +13471,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The name to display on the device (usually the name of the person this device belongs to)."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The name to put into the header of outgoing faxes."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13271,6 +13499,14 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The new CLI to be used as UPN, when one of the patterns matches."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The new password to set for the authenticated user. Must satisfy the configured password policy."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The new password to set. Must satisfy the configured password policy."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13310,6 +13546,26 @@ msgid "The number of non-terminated contracts using this profile package (capped
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The number of seconds to ring before the call forward on timeout takes effect."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The number of the called party of the recorded call."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The number of the called party, which is the subscriber reporting the call."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The number of the calling party of the recorded call."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The number of the calling party of the reported call."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The number of top-ups performed in the 'timely' span of this interval."
 msgstr ""
 
@@ -13327,6 +13583,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The number to send the fax to"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The one-time token from the password reset mail."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13363,6 +13623,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The password to log into the CSC Panel."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The password used to authenticate against the fax server."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13446,6 +13710,10 @@ msgid "The primary number subscriber number of the subscriber's pilot subscriber
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The priority of this peering group, from 1 to 9. Groups matching a call are tried in ascending order, so 1 is tried first and 9 last."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The priority of this rule. Lower values mean higher priority."
 msgstr ""
 
@@ -13499,6 +13767,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The registered contact is detected as behind NAT."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The relative weight of this peering server, from 1 to 127, used to distribute calls across the servers of the peering group. Defaults to 1."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13614,6 +13886,10 @@ msgid "The sample rate of the stream (e.g. \"8000\" for 8000Hz)."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The secret key that a mail must carry to be accepted for fax delivery. An empty value disables the secret key check."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The serial number (S/N) of the device. Optional, used by Grandstream GDMS to add the device to the GDMS account."
 msgstr ""
 
@@ -13623,6 +13899,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The service charge amount (in cents) will be subtracted from the voucher amount."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The short label shown for this preference in the web panel, up to 255 characters."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13723,6 +14003,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The string to be used as a User-Agent header replacement if ua_header_mode is set to \"replace\"."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The subject line of the email, up to 255 characters. May contain template placeholders."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -13998,6 +14282,10 @@ msgid "The unique name of the billing network."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The unique name of the email template, up to 255 characters."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The unique name of the location."
 msgstr ""
 
@@ -14035,6 +14323,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The value of the SIP Call-ID header for this call."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "The value to apply, whose meaning depends on action_type."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -15107,6 +15399,14 @@ msgid "Weight"
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "What the action does. One of set, add, remove, rsub, header or preference."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "What this condition matches on. One of header, preference or avp."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "When ICE support is enabled towards this peer, act as an ICE agent that supports only ICE-lite instead of full ICE."
 msgstr ""
 
@@ -15163,6 +15463,10 @@ msgid "When using the T.38 gateway, use UDPTL FEC (forward error correction) ins
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Where the value to compare against comes from. One of input, preference or avp."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Whether calling party number was suppressed (CLIR)."
 msgstr ""
 
@@ -15171,7 +15475,19 @@ msgid "Whether customers using this profile are handled prepaid."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether fax handling is enabled for this subscriber."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether files missing from this sound set fall back to the system default sound files."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Whether it is a call between subscribers of one single customer."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether sending faxes by email is enabled for this subscriber."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -15196,6 +15512,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Whether the subscriber can configure other subscribers within his Customer account."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether this preference can be overridden per deployed device instead of only on the device profile."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -15227,6 +15547,10 @@ msgid "Whether to include check for intra pbx calls within same customer"
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether to invert the result of the comparison, so the condition matches when the expression does not."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Whether to play files in a loop where applicable."
 msgstr ""
 
@@ -15235,7 +15559,31 @@ msgid "Whether to send a specific Alert-Info to the called party to control the 
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether to use Error Correction Mode when transmitting faxes."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whether to use the T.38 fax over IP protocol."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Which part of the header to operate on. One of full, username, domain or port."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Which part of the matched value to compare. One of full, username, domain or port."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Which part of the value to apply. One of full, username, domain or port."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Which prepaid rating library to use."
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Which rewrite rule dialplan of the set given in rwr_set_id to apply. One of caller_in, callee_in, caller_out, callee_out. Mandatory when rwr_set_id is set."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
@@ -15248,6 +15596,10 @@ msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Whitelist"
+msgstr ""
+
+#: lib/NGCP/Panel/Utils/DbStrings.pm
+msgid "Whose password to reset. One of administrator or subscriber."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
