@@ -109,13 +109,12 @@ sub PATCH :Allow {
             my ($missing_field,$entity) = @_;
             if ($missing_field eq 'billing_profiles') {
                 $entity->{billing_profiles} = NGCP::Panel::Utils::BillingMappings::resource_from_future_mappings($customer);
-                $entity->{billing_profile_definition} //= 'profiles';
             } elsif ($missing_field eq 'profile_package_id') {
                 $entity->{profile_package_id} = $customer->profile_package_id;
-                $entity->{billing_profile_definition} //= 'package';
             }
         });
         last unless $resource;
+        last unless $self->check_patched_billing_fields($c, $customer, $resource, $json);
 
         my $form = $self->get_form($c);
         $customer = $self->update_customer($c, $customer, $old_resource, $resource, $form, $now);
@@ -148,6 +147,7 @@ sub PUT :Allow {
             media_type => 'application/json',
         );
         last unless $resource;
+        last unless $self->check_billing_fields($c, $resource, $customer, $now);
         my $old_resource = { $customer->get_inflated_columns };
 
         my $form = $self->get_form($c);

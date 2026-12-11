@@ -833,7 +833,8 @@ my @allcustomers = ();
                                     start => $dtf->format_datetime($t2),
                                     stop => $dtf->format_datetime($t3) } ];
     $req->content(JSON::to_json(
-                [ { op => 'replace', path => '/billing_profiles', value => $data->{billing_profiles} } ]
+                [ { op => 'replace', path => '/billing_profile_definition', value => 'profiles' },
+                  { op => 'replace', path => '/billing_profiles', value => $data->{billing_profiles} } ]
             ));
     $res = $ua->request($req);
     is($res->code, 200, "prof-package: patch test customer");
@@ -851,7 +852,8 @@ my @allcustomers = ();
 
     $data->{billing_profile_id} = $billing_profile_id;
     $req->content(JSON::to_json(
-                [ { op => 'replace', path => '/billing_profile_id', value => $data->{billing_profile_id} } ]
+                [ { op => 'replace', path => '/billing_profile_definition', value => 'id' },
+                  { op => 'replace', path => '/billing_profile_id', value => $data->{billing_profile_id} } ]
             ));
     $res = $ua->request($req);
     is($res->code, 200, "prof-package: patch test customer");
@@ -899,6 +901,105 @@ my @allcustomers = ();
     push(@profile_networks,@$initial_profiles);
     push(@profile_networks,@{$data->{billing_profiles}});
     _check_mappings(\@profile_networks,$customer);
+
+    # only the billing field of the billing_profile_definition is accepted
+    $res = _request_customer('GET', $customeruri);
+    $customer = JSON::from_json($res->decoded_content);
+    is($customer->{billing_profile_definition}, 'package', "billing-def: customer with a package is returned as 'package'");
+    my $mapping_count = scalar @{$customer->{all_billing_profiles}};
+    my $other_billing_profile_id = $customer->{billing_profile_id} == $billing_profile_id
+        ? $third_billing_profile_id : $billing_profile_id;
+    my $single_profile = [ { profile_id => $billing_profile_id } ];
+
+    my $new_customer = { status => 'active', contact_id => $custcontact->{id}, type => 'sipaccount' };
+    foreach my $case (
+        [ undef,      { billing_profile_id => $billing_profile_id, profile_package_id => $profile_package_id } ],
+        [ 'id',       { billing_profile_id => $billing_profile_id, profile_package_id => $profile_package_id } ],
+        [ 'id',       { billing_profile_id => $billing_profile_id, billing_profiles => $single_profile } ],
+        [ 'profiles', { billing_profiles => $single_profile, billing_profile_id => $billing_profile_id } ],
+        [ 'profiles', { billing_profiles => $single_profile, profile_package_id => $profile_package_id } ],
+        [ 'package',  { profile_package_id => $profile_package_id, billing_profile_id => $billing_profile_id } ],
+        [ 'package',  { profile_package_id => $profile_package_id, billing_profiles => $single_profile } ],
+    ) {
+        my ($definition, $fields) = @$case;
+        $res = _request_customer('POST', $uri.'/api/customers/', {
+            %$new_customer, %$fields,
+            (defined $definition ? (billing_profile_definition => $definition) : ()),
+        });
+        my $name = "billing-def: POST " . ($definition // 'without definition') . " with " . join(' and ', sort keys %$fields);
+        is($res->code, 422, "$name is rejected");
+        like(JSON::from_json($res->decoded_content)->{message}, qr/not allowed with billing_profile_definition/, "$name names the field");
+    }
+
+    $res = _request_customer('POST', $uri.'/api/customers/', {
+        %$new_customer,
+        billing_profile_id => $billing_profile_id,
+        profile_package_id => undef,
+        billing_profiles => [],
+    });
+    is($res->code, 201, "billing-def: POST with null profile_package_id and empty billing_profiles is accepted");
+    my $plain_customeruri = $uri.'/'.$res->header('Location');
+    $res = _request_customer('GET', $plain_customeruri);
+    my $plain_customer = JSON::from_json($res->decoded_content);
+    is($plain_customer->{billing_profile_definition}, 'id', "billing-def: customer without a package is returned as 'id'");
+    ok(!defined $plain_customer->{profile_package_id}, "billing-def: customer is created without a package");
+
+    my $put_customer = { %$customer };
+    delete $_->{effective_start_time} for @{$put_customer->{billing_profiles}};
+    $res = _request_customer('PUT', $customeruri, $put_customer);
+    is($res->code, 200, "billing-def: PUT of the unchanged customer is accepted");
+    is(scalar @{JSON::from_json($res->decoded_content)->{all_billing_profiles}}, $mapping_count, "billing-def: PUT of the unchanged customer keeps the billing mappings");
+
+    $res = _request_customer('PUT', $customeruri, { %$put_customer, billing_profile_definition => 'id', profile_package_id => $profile_package_id });
+    is($res->code, 422, "billing-def: PUT id with a changed profile_package_id is rejected");
+    $res = _request_customer('PUT', $customeruri, { %$put_customer, billing_profile_id => $other_billing_profile_id });
+    is($res->code, 422, "billing-def: PUT package with a changed billing_profile_id is rejected");
+    $res = _request_customer('PUT', $customeruri, { %$put_customer, billing_profile_definition => 'id', billing_profiles => [ $put_customer->{billing_profiles}->[0] ] });
+    is($res->code, 422, "billing-def: PUT id with changed billing_profiles is rejected");
+
+    foreach my $case (
+        [ 'billing_profile_id on a customer with a package', $customeruri,
+            [ { op => 'replace', path => '/billing_profile_id', value => $other_billing_profile_id } ] ],
+        [ 'billing_profiles on a customer with a package', $customeruri,
+            [ { op => 'replace', path => '/billing_profiles', value => $single_profile } ] ],
+        [ 'billing_profile_definition without its field', $customeruri,
+            [ { op => 'replace', path => '/billing_profile_definition', value => 'package' } ] ],
+        [ 'billing_profile_definition id with profile_package_id', $customeruri,
+            [ { op => 'replace', path => '/billing_profile_definition', value => 'id' },
+              { op => 'replace', path => '/profile_package_id', value => $profile_package_id } ] ],
+        [ 'profile_package_id on a customer without a package', $plain_customeruri,
+            [ { op => 'replace', path => '/profile_package_id', value => $profile_package_id } ] ],
+        [ 'billing_profile_id and billing_profiles', $plain_customeruri,
+            [ { op => 'replace', path => '/billing_profile_id', value => $third_billing_profile_id },
+              { op => 'replace', path => '/billing_profiles', value => $single_profile } ] ],
+    ) {
+        my ($name, $customer_uri, $ops) = @$case;
+        $res = _request_customer('PATCH', $customer_uri, $ops);
+        is($res->code, 422, "billing-def: PATCH of $name is rejected");
+    }
+
+    $res = _request_customer('PATCH', $plain_customeruri, [
+        { op => 'replace', path => '/billing_profile_definition', value => 'package' },
+        { op => 'replace', path => '/profile_package_id', value => $profile_package_id },
+    ]);
+    is($res->code, 200, "billing-def: PATCH sets the package along with billing_profile_definition package");
+    $plain_customer = JSON::from_json($res->decoded_content);
+    is($plain_customer->{profile_package_id}, $profile_package_id, "billing-def: package is set");
+    is($plain_customer->{billing_profile_definition}, 'package', "billing-def: customer is returned as 'package'");
+    $mapping_count = scalar @{$plain_customer->{all_billing_profiles}};
+
+    $res = _request_customer('PATCH', $plain_customeruri, [
+        { op => 'replace', path => '/billing_profile_definition', value => 'package' },
+        { op => 'replace', path => '/profile_package_id', value => undef },
+    ]);
+    is($res->code, 200, "billing-def: PATCH clears the package");
+    $plain_customer = JSON::from_json($res->decoded_content);
+    ok(!defined $plain_customer->{profile_package_id}, "billing-def: package is cleared");
+    is($plain_customer->{billing_profile_definition}, 'id', "billing-def: customer is returned as 'id' again");
+    is(scalar @{$plain_customer->{all_billing_profiles}}, $mapping_count, "billing-def: clearing the package keeps the billing mappings");
+
+    $res = _request_customer('PATCH', $plain_customeruri, [ { op => 'replace', path => '/status', value => 'terminated' } ]);
+    is($res->code, 200, "billing-def: terminate customer");
 
     $req = HTTP::Request->new('PATCH', $customeruri);
     $req->header('Prefer' => 'return=representation');
@@ -1009,6 +1110,15 @@ sub _check_mappings {
             }
         }
     }
+}
+
+sub _request_customer {
+    my ($method, $customer_uri, $content) = @_;
+    my $req = HTTP::Request->new($method, $customer_uri);
+    $req->header('Prefer' => 'return=representation');
+    $req->header('Content-Type' => $method eq 'PATCH' ? 'application/json-patch+json' : 'application/json');
+    $req->content(JSON::to_json($content)) if defined $content;
+    return $ua->request($req);
 }
 
 sub _strip_future_mappings {

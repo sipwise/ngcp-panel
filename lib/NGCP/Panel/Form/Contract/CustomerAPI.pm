@@ -12,7 +12,7 @@ has_field 'billing_profile_definition' => (
     ],
     element_attr => {
         rel => ['tooltip'],
-        title => ['Explicitly declare the way how you want to set billing profiles for this API call.']
+        title => ["The billing field to use: 'billing_profile_id' for 'id' (default), 'billing_profiles' for 'profiles', 'profile_package_id' for 'package'. The other fields are rejected. A PATCH changing it must also change its field. Returned as 'package' for customers with a profile package, otherwise 'id'."]
     },
 );
 

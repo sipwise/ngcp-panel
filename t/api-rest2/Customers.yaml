@@ -1201,6 +1201,10 @@
     content:
         -
             op: replace
+            path: /billing_profile_definition
+            value: profiles
+        -
+            op: replace
             path: /billing_profiles
             value: ${billing_profiles}
     retain:
@@ -1224,6 +1228,10 @@
         Content-Type: application/json-patch+json
         Prefer: return=representation
     content:
+        -
+            op: replace
+            path: /billing_profile_definition
+            value: id
         -
             op: replace
             path: /billing_profile_id
