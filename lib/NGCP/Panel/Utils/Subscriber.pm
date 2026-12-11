@@ -1019,7 +1019,7 @@ sub create_subscriber {
 
     $params->{timezone} = $params->{timezone}->{name} if 'HASH' eq ref $params->{timezone};
     $params->{timezone} = NGCP::Panel::Utils::DateTime::get_timezone_link($c, $params->{timezone});
-    if ($params->{timezone} && !NGCP::Panel::Utils::DateTime::is_valid_timezone_name($params->{timezone})) {
+    if ($params->{timezone} && !NGCP::Panel::Utils::DateTime::is_valid_timezone_name($params->{timezone}, 0, $c)) {
         die("invalid timezone name '$params->{timezone}' detected");
     }
 
@@ -1292,7 +1292,7 @@ sub update_subscriber {
         return;
     }
 
-    if ($resource->{timezone} && !NGCP::Panel::Utils::DateTime::is_valid_timezone_name($resource->{timezone})) {
+    if ($resource->{timezone} && !NGCP::Panel::Utils::DateTime::is_valid_timezone_name($resource->{timezone}, 0, $c)) {
         &$err_code(HTTP_UNPROCESSABLE_ENTITY, "invalid timezone name.");
         return;
     }

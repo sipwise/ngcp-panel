@@ -12,7 +12,6 @@ use Time::HiRes; #prevent warning from Time::Warp
 use Time::Warp qw();
 
  my $RFC_1123_FORMAT_PATTERN = '%a, %d %b %Y %T %Z';
- my $TIMEZONE_MAP = { map { $_ => 1; } DateTime::TimeZone->all_names };
  my $LOCAL_TZ = DateTime::TimeZone->new(name => 'local');
 
 my $is_fake_time = 0;
@@ -31,10 +30,10 @@ sub is_valid_timezone_name {
     }
     if ($all) {
         return DateTime::TimeZone->is_valid_name($tz);
-    } else {
-        return 0 unless exists $TIMEZONE_MAP->{$tz};
-        return 1;
     }
+    # names MariaDB can convert (billing.v_timezones), in their exact case
+    my $timezone = $c->model('DB')->resultset('timezones')->find($tz);
+    return $timezone && $timezone->name eq $tz ? 1 : 0;
 }
 
 sub strip_empty_timezone_name {
@@ -49,11 +48,15 @@ sub strip_empty_timezone_name {
 sub get_timezone_link {
     my ($c, $value) = @_;
 
-    my %links = DateTime::TimeZone->links;
-
     return $value unless $value;
+    return $value if $c->model('DB')->resultset('timezones')->find($value);
 
-    return $links{$value} // $value;
+    # deprecated names are links to their current zone in the installed tzdata
+    open(my $tzdata_zi, '<', '/usr/share/zoneinfo/tzdata.zi') or return $value;
+    while (my $line = <$tzdata_zi>) {
+        return $1 if $line =~ /^L (\S+) \Q$value\E$/;
+    }
+    return $value;
 }
 
 sub get_default_timezone_name {

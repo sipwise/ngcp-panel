@@ -337,7 +337,8 @@ sub validate_timezone {
     my $c = $self->form->ctx;
     return unless $c;
 
-    my $value = $field->value;
+    # deprecated names are stored as their current zone
+    my $value = NGCP::Panel::Utils::DateTime::get_timezone_link($c, $field->value);
     unless (NGCP::Panel::Utils::DateTime::is_valid_timezone_name($value, 0, $c, 1)) {
         $field->add_error($c->loc('Invalid timezone name: '.$value));
     }
