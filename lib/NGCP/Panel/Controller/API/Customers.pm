@@ -243,6 +243,7 @@ sub POST :Allow {
             resource => $resource,
             form => $form,
         );
+        last unless $self->check_billing_fields($c, $resource);
         #$resource->{profile_package_id} = undef unless NGCP::Panel::Utils::ProfilePackages::ENABLE_PROFILE_PACKAGES;
 
         my $custcontact = $c->model('DB')->resultset('contacts')

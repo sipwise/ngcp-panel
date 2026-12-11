@@ -1649,7 +1649,8 @@ sub _switch_package {
     $req->header('X-Request-Identifier' => $req_identifier) if $req_identifier;
 
     $req->content(JSON::to_json(
-        [ { op => 'replace', path => '/profile_package_id', value => ($package ? $package->{id} : undef) } ]
+        [ { op => 'replace', path => '/billing_profile_definition', value => 'package' },
+          { op => 'replace', path => '/profile_package_id', value => ($package ? $package->{id} : undef) } ]
     , { allow_nonref => 1, allow_blessed => 1, convert_blessed => 1, pretty => 0 }));
     $res = $ua->request($req);
     is($res->code, 200, "patch customer from " . ($customer->{profile_package_id} ? 'package ' . $package_map->{$customer->{profile_package_id}}->{name} : 'no package') . " to " .
