@@ -10,19 +10,12 @@ use boolean qw(true);
 use Data::HAL qw();
 use Data::HAL::Link qw();
 use HTTP::Status qw(:constants);
-use JSON qw();
 use NGCP::Panel::Utils::DateTime;
 use NGCP::Panel::Utils::Contract;
 use NGCP::Panel::Utils::ProfilePackages qw();
 use NGCP::Panel::Utils::BillingMappings qw();
 use NGCP::Panel::Utils::Preferences;
 use NGCP::Panel::Utils::Subscriber qw();
-
-my %billing_definition_field = (
-    id       => 'billing_profile_id',
-    profiles => 'billing_profiles',
-    package  => 'profile_package_id',
-);
 
 sub _item_rs {
     my ($self, $c, $now) = @_;
@@ -76,91 +69,9 @@ sub resource_from_item {
 
     $resource{id} = int($item->id);
     $resource{billing_profile_id} = int($billing_profile_id);
-    $resource{billing_profile_definition} = $item->profile_package_id ? 'package' : 'id';
+    $resource{billing_profile_definition} = 'id';
 
     return \%resource;
-}
-
-# only the billing field of billing_profile_definition may be set, a PUT may repeat the stored values of the others
-sub check_billing_fields {
-    my ($self, $c, $resource, $customer, $now) = @_;
-
-    my $definition = $resource->{billing_profile_definition} // 'id';
-    # unknown definitions are rejected by the form
-    my $allowed = $billing_definition_field{$definition} or return 1;
-
-    my %stored;
-    if ($customer) {
-        my $mapping = NGCP::Panel::Utils::BillingMappings::get_actual_billing_mapping(c => $c, now => $now, contract => $customer);
-        %stored = (
-            billing_profile_id => $mapping->billing_profile_id,
-            billing_profiles   => _billing_profiles_key(NGCP::Panel::Utils::BillingMappings::resource_from_future_mappings($customer)),
-            profile_package_id => $customer->profile_package_id,
-        );
-    }
-
-    foreach my $field (grep { $_ ne $allowed } qw/billing_profile_id billing_profiles profile_package_id/) {
-        my $value = $field eq 'billing_profiles' ? _billing_profiles_key($resource->{$field}) : $resource->{$field};
-        next if !defined $value || $value eq '' || $value eq ($stored{$field} // '');
-
-        $self->error($c, HTTP_UNPROCESSABLE_ENTITY,
-            "Invalid '$field', not allowed with billing_profile_definition '$definition'.");
-        return;
-    }
-    return 1;
-}
-
-sub _billing_profiles_key {
-    my ($profiles) = @_;
-
-    return '' unless ref $profiles eq 'ARRAY';
-    my @keys;
-    foreach my $profile (@$profiles) {
-        return 'invalid' unless ref $profile eq 'HASH';
-        push @keys, join(',', map { $_ // '' } @{$profile}{qw/profile_id network_id start stop/});
-    }
-    return join(';', @keys);
-}
-
-# a PATCH changes one billing field: the one of the patched billing_profile_definition, else the customer's one,
-# which then sets the definition
-sub check_patched_billing_fields {
-    my ($self, $c, $customer, $resource, $json) = @_;
-
-    my %paths;
-    foreach my $op (@{ JSON::decode_json($json) }) {
-        next if $op->{op} eq 'test';
-        my ($field) = $op->{path} =~ m{^/([^/]+)};
-        $paths{$field} = 1 if defined $field;
-    }
-
-    my @fields = grep { $paths{$_} } qw/billing_profile_id billing_profiles profile_package_id/;
-    if (@fields > 1) {
-        $self->error($c, HTTP_UNPROCESSABLE_ENTITY,
-            "Only one of 'billing_profile_id', 'billing_profiles' and 'profile_package_id' can be changed at a time.");
-        return;
-    }
-
-    if ($paths{billing_profile_definition}) {
-        my $expected = $billing_definition_field{$resource->{billing_profile_definition} // 'id'} or return 1;
-        return 1 if @fields && $fields[0] eq $expected;
-
-        $self->error($c, HTTP_UNPROCESSABLE_ENTITY,
-            "Invalid 'billing_profile_definition', '$expected' must be changed along with it.");
-        return;
-    }
-    return 1 unless @fields;
-
-    my $definition = $customer->profile_package_id ? 'package' : 'id';
-    unless (($definition eq 'package') == ($fields[0] eq 'profile_package_id')) {
-        $self->error($c, HTTP_UNPROCESSABLE_ENTITY,
-            "Invalid '$fields[0]', not allowed with billing_profile_definition '$definition'.");
-        return;
-    }
-
-    my %field_definition = reverse %billing_definition_field;
-    $resource->{billing_profile_definition} = $field_definition{$fields[0]};
-    return 1;
 }
 
 sub hal_from_customer {
