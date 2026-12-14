@@ -122,6 +122,16 @@ sub update_item {
     $dir_new =~ s/\/[^\/]+$/\/$f/;
 
     if ($dir_old ne $dir_new) {
+        my ($count, $maxmsg) = NGCP::Panel::Utils::Subscriber::check_voicemail_folder_capacity(
+            c => $c, mailboxuser => $item->get_column('mailboxuser'), dir => $dir_new,
+        );
+        if (defined $maxmsg) {
+            $self->error($c, HTTP_UNPROCESSABLE_ENTITY, $maxmsg
+                ? "Cannot move voicemail to folder '$f': the folder already holds $count messages and the maximum allowed is $maxmsg. Delete or move some messages first."
+                : "Cannot move voicemail to folder '$f': the voicebox is configured as greetings-only (maximum 0 messages per folder).");
+            return;
+        }
+
         NGCP::Panel::Utils::Subscriber::move_voicemail_to_folder(
             c => $c, voicemail => $item, dir_new => $dir_new,
         );
