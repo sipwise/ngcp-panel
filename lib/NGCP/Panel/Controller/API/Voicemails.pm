@@ -15,7 +15,7 @@ sub allowed_methods{
 }
 
 sub api_description {
-    return 'Defines the meta information like duration, callerid etc for voicemail recordings. The actual recordings can be fetched via the <a href="#voicemailrecordings">VoicemailRecordings</a> relation.';
+    return 'Defines the meta information like duration, callerid etc for voicemail recordings. The actual recordings can be fetched via the <a href="#voicemailrecordings">VoicemailRecordings</a> relation. Moving a message to another folder by changing <i>folder</i> fails with 422 when the target folder already holds the maximum number of messages per folder configured for the voicebox.';
 };
 
 sub query_params {

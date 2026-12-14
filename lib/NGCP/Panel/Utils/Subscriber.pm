@@ -3060,6 +3060,32 @@ sub renumber_voicemail_folder {
     });
 }
 
+sub get_voicemail_maxmsg {
+    my ($c) = @_;
+
+    my $vm_config = $c->config->{voicemail};
+    my $maxmsg = ref $vm_config eq 'HASH' ? $vm_config->{maxmsg} : undef;
+    return unless defined $maxmsg && !ref $maxmsg && $maxmsg =~ /^\d+\z/;
+    return int($maxmsg);
+}
+
+sub check_voicemail_folder_capacity {
+    my (%params) = @_;
+    my ($c, $mailboxuser, $dir) = @params{qw(c mailboxuser dir)};
+
+    my $maxmsg = get_voicemail_maxmsg($c);
+    return unless defined $maxmsg;
+
+    my $count = $c->model('DB')->resultset('voicemail_spool')->search({
+        mailboxuser => $mailboxuser,
+        dir         => $dir,
+        msgnum      => { '>=' => 0 },
+    })->count;
+
+    return if $count < $maxmsg;
+    return ($count, $maxmsg);
+}
+
 sub move_voicemail_to_folder {
     my (%params) = @_;
     my ($c, $voicemail, $dir_new) = @params{qw(c voicemail dir_new)};
