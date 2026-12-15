@@ -98,6 +98,33 @@ sub get_actual_billing_mapping {
 
 }
 
+# ids of all mappings in effect at the given time. in contrast to
+# get_actual_billing_mapping, this includes every mapping of the effective
+# interval, eg. those restricted to billing networks.
+sub get_effective_billing_mapping_ids {
+    my %params = @_;
+    my ($c,$schema,$contract,$now) = @params{qw/c schema contract now/};
+    $schema //= $c->model('DB');
+    $now = $now ? NGCP::Panel::Utils::DateTime::set_local_tz($now) : NGCP::Panel::Utils::DateTime::current_local;
+    my $contract_create = NGCP::Panel::Utils::DateTime::set_local_tz($contract->create_timestamp // $contract->modify_timestamp);
+    $now = $contract_create if $now < $contract_create;
+
+    my $rs = $schema->resultset('contracts_billing_profile_network_schedule')->search({
+        'profile_network.contract_id' => $contract->id,
+    },{
+        join => 'profile_network',
+    });
+    my $effective_start_time = $rs->search({
+        'me.effective_start_time' => { '<=' => $now->epoch },
+        'profile_network.base' => 1,
+    })->get_column('me.effective_start_time')->max;
+    return [] unless defined $effective_start_time;
+
+    return [ $rs->search({
+        'me.effective_start_time' => $effective_start_time,
+    })->get_column('me.profile_network_id')->all ];
+}
+
 sub get_actual_billing_mapping_stmt {
     my %params = @_;
     my ($c,$schema,$contract,$now,$projection,$contract_id_alias) = @params{qw/c schema contract now projection contract_id_alias/};
@@ -634,7 +661,7 @@ sub get_billingmappings_timeline_data {
     $start = NGCP::Panel::Utils::DateTime::from_string($range->{start}) if $range->{start};
     my $end;
     $end = NGCP::Panel::Utils::DateTime::from_string($range->{end}) if $range->{end};
-    $c->log->debug("timeline range $start - $end");
+    $c->log->debug("timeline range " . ($start // '') . " - " . ($end // ''));
     #the max start date (of mappings with NULL end date) less than
     #the visible range end will become the range start:
     my $max_start_date = $contract->billing_mappings->search({  ## no critic (ProhibitCommaSeparatedStatements)

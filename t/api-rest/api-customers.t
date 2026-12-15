@@ -541,6 +541,40 @@ my @allcustomers = ();
     ok(exists $customer->{all_billing_profiles}, "multi-bill-prof: check existence of all_billing_profiles");
     is_deeply([ map { delete $_->{effective_start_time}; $_; } @{$customer->{all_billing_profiles}} ],$data->{billing_profiles},"multi-bill-prof: check billing mappings deeply");
 
+    $req = HTTP::Request->new('GET', $uri.'/api/customerbillingschedules/'.$customer->{id});
+    $res = $ua->request($req);
+    is($res->code, 200, "billing schedule: fetch customer billing schedule");
+    my $schedule = JSON::from_json($res->decoded_content);
+    is($schedule->{id}, $customer->{id}, "billing schedule: check id");
+    my $timeline = $schedule->{timeline_data};
+    is($timeline->{contract}->{id}, $customer->{id}, "billing schedule: check contract id");
+    ok($timeline->{contract}->{create_timestamp}, "billing schedule: check contract create_timestamp");
+    is_deeply([ map { { profile_id => $_->{billing_profile_id},
+                        start => $_->{start_date},
+                        stop => $_->{end_date},
+                        network_id => $_->{network_id} } } @{$timeline->{events}} ],
+        $data->{billing_profiles},"billing schedule: check events deeply");
+    is((scalar grep { length($_->{billing_profile}->{name} // '') } @{$timeline->{events}}),
+        scalar @{$data->{billing_profiles}}, "billing schedule: check billing profile names");
+    is_deeply([ map { $_->{network} } @{$timeline->{events}} ], [ map { {} } @{$data->{billing_profiles}} ],
+        "billing schedule: check network is empty if there is none");
+    is_deeply([ map { $_->{in_effect} ? 1 : 0 } @{$timeline->{events}} ], [ 1, 0, 0 ],
+        "billing schedule: check only the initial interval is in effect");
+    foreach my $test ([ $t1, [ 0, 1, 0 ], "first scheduled interval" ],
+                      [ $t2, [ 0, 0, 1 ], "second scheduled interval" ],
+                      [ $t3->clone->add(days => 1), [ 1, 0, 0 ], "initial interval again" ]) {
+        $req = HTTP::Request->new('GET', $uri.'/api/customerbillingschedules/'.$customer->{id}.'?now='.$test->[0]->strftime('%FT%T'));
+        $res = $ua->request($req);
+        is($res->code, 200, "billing schedule: fetch with 'now' parameter");
+        is_deeply([ map { $_->{in_effect} ? 1 : 0 } @{JSON::from_json($res->decoded_content)->{timeline_data}->{events}} ],
+            $test->[1], "billing schedule: check 'now' parameter, " . $test->[2]);
+    }
+    foreach my $path ($customer->{id}, '') {
+        $req = HTTP::Request->new('GET', $uri.'/api/customerbillingschedules/'.$path.'?now=invalid');
+        $res = $ua->request($req);
+        is($res->code, 422, "billing schedule: check invalid 'now' parameter");
+    }
+
 
     $req = HTTP::Request->new('PATCH', $customeruri);
     $req->header('Prefer' => 'return=representation');

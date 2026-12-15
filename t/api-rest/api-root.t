@@ -77,6 +77,7 @@ $ua = Test::Collection->new()->ua();
         conversations => 1,
         countries => 1,
         customerbalances => 1,
+        customerbillingschedules => 1,
         customercontacts => 1,
         customerfraudevents => 1,
         customerfraudpreferences => 1,

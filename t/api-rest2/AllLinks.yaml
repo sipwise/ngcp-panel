@@ -2149,6 +2149,26 @@
         is:
             code: 200
 
+#check options for /api/customerbillingschedules/
+-
+    name: check OPTIONS for /api/customerbillingschedules/
+    type: item
+    method: OPTIONS
+    path: /api/customerbillingschedules/
+    conditions:
+        is:
+            code: 200
+
+#GET /api/customerbillingschedules/
+-
+    name: GET /api/customerbillingschedules/
+    type: item
+    method: GET
+    path: /api/customerbillingschedules/
+    conditions:
+        is:
+            code: 200
+
 #check options for /api/customerbalances/
 -
     name: check OPTIONS for /api/customerbalances/
