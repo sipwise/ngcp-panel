@@ -913,7 +913,6 @@
         is:
             code: 200
             '${patched_customer}.billing_profile_id': ${billing_profile_id}
-            '${patched_customer}.billing_profile_definition': profiles
         ok:
             '${patched_customer}.billing_profile_id': defined
             '${patched_customer}.billing_profiles': defined
@@ -1202,10 +1201,6 @@
     content:
         -
             op: replace
-            path: /billing_profile_definition
-            value: profiles
-        -
-            op: replace
             path: /billing_profiles
             value: ${billing_profiles}
     retain:
@@ -1229,10 +1224,6 @@
         Content-Type: application/json-patch+json
         Prefer: return=representation
     content:
-        -
-            op: replace
-            path: /billing_profile_definition
-            value: id
         -
             op: replace
             path: /billing_profile_id
