@@ -12526,10 +12526,6 @@ msgid "The billing fee id used to calculate the source reseller cost."
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
-msgid "The billing field to use: 'billing_profile_id' for 'id' (default), 'billing_profiles' for 'profiles', 'profile_package_id' for 'package'. The other fields are rejected. A PATCH changing it must also change its field. Returned as 'package' for customers with a profile package, 'profiles' for customers with future billing profiles, otherwise 'id'."
-msgstr ""
-
-#: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The billing network id this profile is restricted to."
 msgstr ""
 
