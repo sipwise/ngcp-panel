@@ -24,7 +24,9 @@ my $cnt = 1000;
 my $devmod_id = 1;
 
 
-my $time = time;
+my $time;
+
+$time = time;
 for(my $i=0; $i<$cnt; $i++){
     my $dev_pref_rs = NGCP::Panel::Utils::Preferences::get_preferences_rs(
         c => $c_mock,
@@ -35,7 +37,7 @@ for(my $i=0; $i<$cnt; $i++){
 }
 print "pure.time=".(time-$time).";\n";
 
-my $time = time;
+$time = time;
 for(my $i=0; $i<$cnt; $i++){
     my $devprof_pref_rs = $c_mock->model('DB')
         ->resultset('voip_preferences')
