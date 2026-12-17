@@ -1,7 +1,7 @@
 #!/usr/bin/perl
-use lib qw(/root/VMHost/ngcp-panel/t/lib);
 use strict;
 use warnings;
+use lib 't/lib';
 
 use Test::Collection;
 use Data::Dumper;
