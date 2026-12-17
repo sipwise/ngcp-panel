@@ -366,6 +366,8 @@ __PACKAGE__->log(Log::Log4perl::Catalyst->new($logger_config_file, autoflush => 
 # configure Data::HAL depending on our config
 {
     require Data::HAL;
+    ## no critic (TestingAndDebugging::ProhibitNoWarnings)
+    no warnings qw(once);
     *{Data::HAL::forcearray_policy} = sub {
         my ($self, $root, $property_type, $relation, $property) = @_;
         my $embedded = $root->embedded ? $root->embedded->[0] : undef;
