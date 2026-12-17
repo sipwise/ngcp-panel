@@ -54,5 +54,5 @@ print "DBIx.time=".(time-$time).";\n";
 
 #pure.time=5;
 #DBIx.time=14;
-r
+
 1;

@@ -11,7 +11,6 @@ sub field_to_json {
 		return "Number";
 	} elsif (/Boolean/) {
 		return "Boolean";
-		}
 	} elsif (/Repeatable/) {
 		return "Array";
 	} else {
