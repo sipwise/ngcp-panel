@@ -5382,7 +5382,7 @@ msgstr "Im Diversion-Counter erzwingen"
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Force calls from this user/domain/peer to be routed to the peering servers after optional check of called number (if offline, non-local user or user of another customer). To enable peer relay set to \"If callee is not local\" or \"Always\" on the originating peer. Use with caution, as this setting may increase your costs!"
-msgstr "Erzwingt die Weiterleitung von von diesem bzw. dieser Benutzer/Domain/Peer ausgehenden Anrufen zu den Peering-Servern, nachdem eine optionale Prüfung der angerufenen Nummer durchgeführt wurde (ob der Teilnehmer offline, ein nicht lokaler Benutzer oder ein Benutzer eines anderen Kunden ist). Um das Peer-Relay zu aktivieren, setzen Sie die Einstellung „Wenn der Angerufene nicht lokal ist“ oder „Immer“ auf dem Quell-Peer. Seien Sie vorsichtig, da diese Einstellung Ihre Kosten erhöhen kann!"
+msgstr "Erzwingt die Weiterleitung von diesem bzw. dieser Benutzer/Domain/Peer ausgehenden Anrufen zu den Peering-Servern, nachdem eine optionale Prüfung der angerufenen Nummer durchgeführt wurde (ob der Teilnehmer offline, ein nicht lokaler Benutzer oder ein Benutzer eines anderen Kunden ist). Um das Peer-Relay zu aktivieren, setzen Sie die Einstellung „Wenn der Angerufene nicht lokal ist“ oder „Immer“ auf dem Quell-Peer. Seien Sie vorsichtig, da diese Einstellung Ihre Kosten erhöhen kann!"
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "Force calls to this user to be treated as if the user was not local. This helps in migration scenarios."
@@ -12140,11 +12140,11 @@ msgstr "Der Zeitpunkt (JJJJ-MM-TT HH:mm:ss), der das Ende des Zeitraums markiert
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The datetime (YYYY-MM-DD HH:mm:ss) pointing the first second belonging to the balance interval."
-msgstr "Der Zeitpunkt (JJJJ-MM-TT HH:mm:ss), der die die erste Sekunde des Guthabenintervalls angibt."
+msgstr "Der Zeitpunkt (JJJJ-MM-TT HH:mm:ss), der die erste Sekunde des Guthabenintervalls angibt."
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The datetime (YYYY-MM-DD HH:mm:ss) pointing the last second belonging to the balance interval."
-msgstr "Der Zeitpunkt (JJJJ-MM-TT HH:mm:ss), der die die letzte Sekunde des Guthabenintervalls angibt."
+msgstr "Der Zeitpunkt (JJJJ-MM-TT HH:mm:ss), der die letzte Sekunde des Guthabenintervalls angibt."
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "The datetime (YYYY-MM-DD HH:mm:ss) when the billing profile gets active."

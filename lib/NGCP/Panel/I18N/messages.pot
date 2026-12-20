@@ -10979,7 +10979,7 @@ msgid "Set to 'if both parties are behind same NAT' if you want to allow RTP to 
 msgstr ""
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
-msgid "Sets upper limit on accepted Min-SE value in in SBC."
+msgid "Sets upper limit on accepted Min-SE value in SBC."
 msgstr ""
 
 #: share/templates/subscriber/edit_webpass.tt share/templates/subscriber/master.tt

@@ -164,7 +164,7 @@ if($res->is_success) {
         }
     }
 } else {
-    die "Failed to fetch fetch domain id: " . $res->status_line . "\n";
+    die "Failed to fetch domain id: " . $res->status_line . "\n";
 }
 say "Domain '$domain' has id $domain_id";
 

@@ -39,7 +39,7 @@ msgstr "\"Fax Server\" - Configurazione interna della pseudo-preference fax_serv
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "\"Incoming Dialed Number Matching\" - configure between strict number matching for incoming calls where dialing arbitrary extension behind subscriber number is not allowed and the extended number matching, where the system will locate the subscriber by longest matching prefix and will send either the base matching number or the original dialed number with extension (with possible fallback to user on 404 response from callee)."
-msgstr "\"Selezione del numero chiamato in ingresso\" - definisci tra il match selettivo per le chiamate in ingresso, dove il numero chiamato deve corrispondere esattamente al numero dell´interno chiamato e tra il match esteso, dove il il sistema seleziona il numero dell´interno in base ad un best match con il numero chiamato e invierà sia il numero base sia il numero originale composto con l´estensione (con possibile fallback sull´utente in caso di risposta 404 dal chiamato)."
+msgstr "\"Selezione del numero chiamato in ingresso\" - definisci tra il match selettivo per le chiamate in ingresso, dove il numero chiamato deve corrispondere esattamente al numero dell´interno chiamato e tra il match esteso, dove il sistema seleziona il numero dell´interno in base ad un best match con il numero chiamato e invierà sia il numero base sia il numero originale composto con l´estensione (con possibile fallback sull´utente in caso di risposta 404 dal chiamato)."
 
 #: lib/NGCP/Panel/Utils/DbStrings.pm
 msgid "\"Manager Secretary\" call forwardings toggle"
