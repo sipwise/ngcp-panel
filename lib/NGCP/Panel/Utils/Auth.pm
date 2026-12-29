@@ -1102,7 +1102,7 @@ sub _verify_otp_bytes {
     $truncated_hash &= 0x7FFFFFFF;
     $truncated_hash %= 1000000;
 
-    return $truncated_hash;
+    return sprintf("%06d", $truncated_hash);
 
 }
 
